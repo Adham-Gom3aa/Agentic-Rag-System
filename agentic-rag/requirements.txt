@@ -4,3 +4,4 @@ pypdf                    # PDF text extraction (M4)
 sentence-transformers    # pretrained embedding model (M4)
 pytest                   # running tests
 # GUI: add the library the team picks (e.g. streamlit or gradio)
+streamlit                # GUI (run: streamlit run app.py)

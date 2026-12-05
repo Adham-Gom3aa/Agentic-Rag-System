@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+data/index/*
+!data/index/.gitkeep
+eval/results/*
+!eval/results/.gitkeep
