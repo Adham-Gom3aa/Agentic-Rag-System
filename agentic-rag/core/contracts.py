@@ -27,9 +27,9 @@ Sections
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field, fields, is_dataclass
+from dataclasses import MISSING, asdict, dataclass, field, fields, is_dataclass
 from enum import Enum
-from typing import Any, Optional, Protocol, get_type_hints
+from typing import Any, Optional, Protocol, Union, get_args, get_origin, get_type_hints
 import time
 import uuid
 
@@ -61,20 +61,44 @@ def to_dict(obj: Any) -> Any:
     return obj
 
 
+def _convert(hint, value):
+    """Turn plain JSON data into the type described by `hint` (recursive)."""
+    if value is None:
+        return None
+    origin = get_origin(hint)
+    if origin is Union:                                   # Optional[X]
+        inner = [a for a in get_args(hint) if a is not type(None)]
+        return _convert(inner[0], value) if len(inner) == 1 else value
+    if origin in (list, tuple):
+        args = get_args(hint)
+        item = args[0] if args else Any
+        return [_convert(item, v) for v in value]
+    if origin is dict:
+        args = get_args(hint)
+        vt = args[1] if len(args) == 2 else Any
+        return {k: _convert(vt, v) for k, v in value.items()}
+    if isinstance(hint, type) and issubclass(hint, Enum):
+        return value if isinstance(value, hint) else hint(value)
+    if isinstance(hint, type) and is_dataclass(hint):
+        return value if isinstance(value, hint) else from_dict(hint, value)
+    return value
+
+
 def from_dict(cls, data: dict):
-    """Build a contract object from a dict. Unknown keys are ignored.
-    Nested dataclasses and enums are NOT auto-converted beyond one level of
-    enum fields; build nested objects explicitly where needed."""
+    """Build a contract object from a dict (nested dataclasses, lists and
+    enums are converted too). Unknown keys are ignored. Raises TypeError if a
+    required field is missing and ValueError if an enum value is invalid."""
+    if not isinstance(data, dict):
+        raise TypeError(f"{cls.__name__}: expected an object, got {type(data).__name__}")
     hints = get_type_hints(cls)
     kwargs = {}
     for f in fields(cls):
-        if f.name not in data:
-            continue
-        value = data[f.name]
-        hint = hints.get(f.name)
-        if isinstance(hint, type) and issubclass(hint, Enum) and not isinstance(value, Enum):
-            value = hint(value)
-        kwargs[f.name] = value
+        if f.name in data:
+            kwargs[f.name] = _convert(hints.get(f.name, Any), data[f.name])
+    missing = [f.name for f in fields(cls)
+               if f.name not in kwargs and f.default is MISSING and f.default_factory is MISSING]
+    if missing:
+        raise TypeError(f"{cls.__name__}: missing required field(s): {', '.join(missing)}")
     return cls(**kwargs)
 
 

@@ -1,0 +1,2 @@
+# One line per document: file name | game | where it came from
+# uno.pdf | UNO | https://service.mattel.com/instruction_sheets/CGJ06-Eng.PDF
