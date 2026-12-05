@@ -46,12 +46,12 @@ _load_env_file(ROOT_DIR / ".env")
 
 
 # ---------------------------------------------------------------------------
-# LLM  (any OpenAI-compatible API: OpenAI, Groq, Gemini, Ollama, LM Studio)
+# LLM  - team model: Gemini 3.5 Flash-Lite via Gemini's OpenAI-compatible endpoint
 # ---------------------------------------------------------------------------
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai_compatible")   # or "fake" for tests
-LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
+LLM_MODEL = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.0"))   # 0 = repeatable answers
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "1024"))
 LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "60"))
