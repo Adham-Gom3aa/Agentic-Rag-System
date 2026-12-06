@@ -1,2 +1,25 @@
-# One line per document: file name | game | where it came from
-# uno.pdf | UNO | https://service.mattel.com/instruction_sheets/CGJ06-Eng.PDF
+# Knowledge base sources (M6). One line per document in data/documents/:
+#   file name | game | publisher (as printed in the PDF) | where it came from
+# Publishers were read from the PDFs themselves. Rows marked TODO still need the
+# download page filled in by whoever downloaded the file (do not guess URLs).
+# The PDFs are copyrighted publisher rulebooks, used here for a course project only.
+Catan Rules.pdf | Catan | Klaus Teuber / Catan Studio (Mayfair Games) | TODO: add download page
+Clue-Game-Classic.pdf | Clue (classic) | Hasbro | TODO: add download page
+clue-card-game.pdf | Clue Card Game | Hasbro | TODO: add download page
+JENGA-Game.pdf | Jenga | Hasbro (Parker Brothers) | TODO: add download page
+LawsOfChess.pdf | Chess (FIDE Laws of Chess) | FIDE | TODO: add download page
+MONOPOLY.pdf | Monopoly (classic) | Hasbro | TODO: add download page
+monopoly-deal.pdf | Monopoly Deal | Hasbro | TODO: add download page
+PHASE 10.pdf | Phase 10 | Mattel | TODO: add download page
+Risk_rules.pdf | Risk | Hasbro | TODO: add download page
+Scrabble-Game.pdf | Scrabble | (publisher not printed in the extracted text) | TODO: add download page
+Skip-Bo.pdf | Skip-Bo | Mattel | TODO: add download page
+Ticket to Ride.pdf | Ticket to Ride | Days of Wonder | TODO: add download page
+UNO.pdf | UNO | Mattel | https://service.mattel.com/instruction_sheets/CGJ06-Eng.PDF
+UNO FLIP.pdf | UNO Flip | Mattel | TODO: add download page
+UNO with house rules.pdf | UNO (house rules edition) | Mattel | TODO: add download page
+battelship.pdf | Battleship | Hasbro | TODO: add download page
+connect-4-game-instructions.pdf | Connect 4 | Hasbro | TODO: add download page
+exploding-kittens.pdf | Exploding Kittens | Exploding Kittens, Inc. (not printed; from the title) | TODO: add download page
+trivial-pursuit-family-edition-game.pdf | Trivial Pursuit Family Edition | Hasbro | TODO: add download page
+yahtzee.pdf | Yahtzee | Hasbro | TODO: add download page
