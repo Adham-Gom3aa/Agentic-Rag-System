@@ -28,6 +28,7 @@ from agents.supervisor import Supervisor
 from core.contracts import (AgentName, ChatResponse, Message, RetrievalSettings, Session,
                             new_id)
 from core.llm import get_llm
+from gui.settings import SettingsService
 
 # file + class name for each real agent
 AGENT_CLASSES = {
@@ -99,7 +100,7 @@ class AppBackend:
             self.agent_status = {}
         self.supervisor = supervisor
         self.tools = tools
-        self.settings = RetrievalSettings()
+        self._settings = SettingsService(rebuild_index=self._rebuild_if_available)
         # Temporary in-memory history. M6 replaces this with core/memory.py.
         self._sessions: dict[str, Session] = {}
         self._last_response: dict[str, ChatResponse] = {}
@@ -122,7 +123,7 @@ class AppBackend:
     def ask(self, session_id: str, question: str) -> ChatResponse:
         session = self._sessions.get(session_id) or self._create(session_id)
         history = list(session.messages)                     # earlier turns only
-        response = self.supervisor.run(question, session_id, history, self.settings)
+        response = self.supervisor.run(question, session_id, history, self.get_settings())
 
         session.messages.append(Message(role="user", content=question))
         session.messages.append(Message(role="assistant", content=response.text,
@@ -135,15 +136,18 @@ class AppBackend:
         """Latest answer of a session - used by the Sources and Agent Activity screens."""
         return self._last_response.get(session_id)
 
-    # ---- Settings (M2 extends: validation + rebuild when chunking changes) --
+    # ---- Settings (M2) -----------------------------------------------------
     def get_settings(self) -> RetrievalSettings:
-        return self.settings
+        return self._settings.get_settings()
 
     def update_settings(self, settings: RetrievalSettings) -> list[str]:
-        errors = settings.validate()
-        if not errors:
-            self.settings = settings
-        return errors
+        """Validate, save, and rebuild the index if the chunking changed."""
+        return self._settings.update_settings(settings)
+
+    def _rebuild_if_available(self) -> None:
+        rebuild = getattr(self, "rebuild_index", None)       # M4 adds rebuild_index() to this class
+        if rebuild:
+            rebuild()
 
     # ------------------------------------------------------------------------
     def _create(self, session_id: str) -> Session:
