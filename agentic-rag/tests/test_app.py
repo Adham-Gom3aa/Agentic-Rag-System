@@ -8,8 +8,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.environ.setdefault("LLM_PROVIDER", "fake")
 
-from app import AppBackend
+from agents.demo_agents import DEMO_AGENTS
+from agents.supervisor import Supervisor
+from app import AppBackend as _RealBackend
 from core.contracts import RunOutcome
+from core.llm import FakeLLM
+
+
+def AppBackend():
+    """Backend wired to the demo agents, so these tests check M1's chat logic only
+    (they must not depend on teammates' real agents or on Gemini)."""
+    return _RealBackend(supervisor=Supervisor(
+        {name: cls(llm=FakeLLM()) for name, cls in DEMO_AGENTS.items()}))
 
 
 def test_ask_and_history():

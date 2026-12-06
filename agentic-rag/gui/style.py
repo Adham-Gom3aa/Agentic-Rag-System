@@ -24,6 +24,38 @@ _CSS = """
   --red:#A23B2A;
 }
 html, body, [class*="css"], .stMarkdown, button, input, textarea {font-family:'Inter',sans-serif;}
+
+/* Always use the Referee colours, even if the browser/Streamlit is in dark mode */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stBottom"],
+[data-testid="stBottom"] > div {background:var(--paper)!important; color:var(--ink);}
+[data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] span,
+[data-testid="stMain"] label, [data-testid="stMain"] h1, [data-testid="stMain"] h2,
+[data-testid="stMain"] h3, [data-testid="stMain"] summary, [data-testid="stMain"] td,
+[data-testid="stMain"] th {color:var(--ink);}
+[data-testid="stMain"] details, [data-testid="stMain"] [data-testid="stExpander"] details
+  {background:#fff; border-color:var(--line)!important;}
+[data-testid="stMain"] [data-testid="stStatusWidget"], [data-testid="stMain"] div[data-testid="stExpander"]
+  {background:#fff;}
+[data-testid="stMain"] div[data-testid="stButton"] button, [data-testid="stMain"] div[data-testid="stButton"] button p
+  {background:#fff; color:var(--ink)!important;}
+[data-testid="stMain"] button[kind="pills"], [data-testid="stMain"] button[kind="pillsActive"]
+  {background:#fff; color:var(--ink); border-color:var(--line);}
+[data-testid="stMain"] button[kind="pillsActive"] {background:var(--felt); color:#fff; border-color:var(--felt);}
+[data-testid="stMain"] button[kind="pillsActive"] p {color:#fff!important;}
+[data-testid="stChatInput"], [data-testid="stChatInput"] textarea
+  {background:#fff!important; color:var(--ink)!important;}
+[data-testid="stChatInput"] textarea::placeholder {color:var(--muted)!important;}
+[data-testid="stMain"] [data-testid="stChatMessageAvatarCustom"],
+[data-testid="stMain"] [data-testid*="Avatar"] {background:#fff; color:var(--felt); border:1px solid var(--line);}
+.ref-header *, .ref-header .ref-title {color:#fff!important;}
+.ref-header .ref-stat span, .ref-header .ref-sub {color:rgba(255,255,255,.78)!important;}
+.ref-header .ref-stat b, .ref-header .ref-badge {color:var(--brass)!important;}
+.chip-src {color:#6B5410!important;} .chip-ok {color:var(--felt)!important;}
+.chip-err {color:var(--red)!important;} .ruling-label {color:var(--felt)!important;}
+.ruling-label.warn {color:#8A6D12!important;} .ruling-label.err {color:var(--red)!important;}
+.cite-num {color:#6B5410!important;} .mono {color:#9AA096!important;}
+section[data-testid="stSidebar"] .chip-ok {color:#F3E6B8!important;}
+section[data-testid="stSidebar"] .chip, section[data-testid="stSidebar"] .chip-muted {color:#D8D2C2!important;}
 .block-container{padding-top:1.4rem; max-width:1060px;}
 h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif; letter-spacing:-.01em;}
 
