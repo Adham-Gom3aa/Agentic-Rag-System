@@ -20,13 +20,18 @@ Until it does, its tab shows "coming soon".
 
 from __future__ import annotations
 
+import os
+
+os.environ["USE_TF"] = "0"
+os.environ["TRANSFORMERS_NO_TF"] = "1"
+
 import importlib
 from typing import Optional
 
 from agents.demo_agents import DEMO_AGENTS
 from agents.supervisor import Supervisor
-from core.contracts import (AgentName, ChatResponse, Message, RetrievalSettings, Session,
-                            new_id)
+from core.contracts import (AgentName, Chunk, ChatResponse, DocumentInfo, IndexStats, Message,
+                            RetrievalSettings, Session, UploadResult, new_id)
 from core.llm import get_llm
 from gui.settings import SettingsService
 
@@ -53,12 +58,22 @@ SCREENS = [
 ]
 
 
-def _load_tools():
+def _load_knowledge_base(get_settings):
+    """M4's document manager (rag.knowledge_base), or None if it can't be loaded."""
+    try:
+        module = importlib.import_module("rag.knowledge_base")
+        return module.KnowledgeBase(get_settings=get_settings)
+    except Exception:  # noqa: BLE001 - a broken/unfinished file must not stop the app
+        return None
+
+
+def _load_tools(knowledge_base=None, get_settings=None):
     """Real search tools from M4 if ready (rag.search.build_tools), else the fake search."""
     try:
         module = importlib.import_module("rag.search")
         if hasattr(module, "build_tools"):
-            return module.build_tools(), True
+            store = knowledge_base.store if knowledge_base else None
+            return module.build_tools(store=store, get_settings=get_settings), True
     except Exception:  # noqa: BLE001 - a broken/unfinished file must not stop the app
         pass
     from core.fakes import fake_search_tools
@@ -92,7 +107,10 @@ class AppBackend:
     (e.g. M4: upload_document, list_documents, remove_document, rebuild_index, index_stats)."""
 
     def __init__(self, supervisor: Optional[Supervisor] = None):
-        tools, self.real_search = _load_tools()
+        self._settings = SettingsService(rebuild_index=self._rebuild_if_available)
+        self.knowledge_base = _load_knowledge_base(self.get_settings)
+        self.kb_error: Optional[str] = None
+        tools, self.real_search = _load_tools(self.knowledge_base, self.get_settings)
         if supervisor is None:
             agents, self.agent_status = _load_agents(tools)
             supervisor = Supervisor(agents)
@@ -100,7 +118,6 @@ class AppBackend:
             self.agent_status = {}
         self.supervisor = supervisor
         self.tools = tools
-        self._settings = SettingsService(rebuild_index=self._rebuild_if_available)
         # Temporary in-memory history. M6 replaces this with core/memory.py.
         self._sessions: dict[str, Session] = {}
         self._last_response: dict[str, ChatResponse] = {}
@@ -135,6 +152,40 @@ class AppBackend:
     def last_response(self, session_id: str) -> Optional[ChatResponse]:
         """Latest answer of a session - used by the Sources and Agent Activity screens."""
         return self._last_response.get(session_id)
+
+    # ---- Knowledge base (M4) -----------------------------------------------
+    def prepare(self) -> None:
+        """Build the index on first start. Called once by the app window, not by tests."""
+        try:
+            if self.knowledge_base:
+                self.knowledge_base.ensure_index()
+                self.knowledge_base.store._load_model()
+        except Exception as exc:  # noqa: BLE001 - show it on the Knowledge Base screen
+            self.kb_error = f"{type(exc).__name__}: {exc}"
+
+    def _kb(self):
+        if self.knowledge_base is None:
+            raise RuntimeError("Knowledge base is not available (check the rag/ files and requirements).")
+        return self.knowledge_base
+
+    def upload_document(self, file_path: str) -> UploadResult:
+        return self._kb().upload_document(file_path)
+
+    def list_documents(self) -> list[DocumentInfo]:
+        return self._kb().list_documents()
+
+    def remove_document(self, doc_id: str) -> bool:
+        """Also removes the document's chunks."""
+        return self._kb().remove_document(doc_id)
+
+    def rebuild_index(self) -> IndexStats:
+        return self._kb().rebuild_index()
+
+    def index_stats(self) -> IndexStats:
+        return self._kb().index_stats()
+
+    def get_chunk(self, chunk_id: str) -> Optional[Chunk]:
+        return self._kb().get_chunk(chunk_id)
 
     # ---- Settings (M2) -----------------------------------------------------
     def get_settings(self) -> RetrievalSettings:
@@ -177,9 +228,11 @@ def main() -> None:
                        layout="wide")
     apply_style()
 
-    @st.cache_resource          # one backend for the whole app, kept between reruns
+    @st.cache_resource(show_spinner="Loading the rulebooks and the search model (first start takes a while)...")
     def get_backend() -> AppBackend:
-        return AppBackend()
+        backend = AppBackend()
+        backend.prepare()
+        return backend
 
     backend = get_backend()
     games = _game_names()
