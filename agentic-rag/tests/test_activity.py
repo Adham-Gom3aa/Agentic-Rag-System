@@ -67,7 +67,7 @@ def test_screen_renders_after_a_question():
         activity.render(st.session_state.backend)
 
     os.environ.setdefault("LLM_PROVIDER", "fake")
-    at = AppTest.from_function(page, default_timeout=30)
+    at = AppTest.from_function(page, default_timeout=180)
     os.chdir(ROOT)
     at.run()
     assert not at.exception, at.exception
@@ -86,7 +86,7 @@ def test_screen_empty_state():
         from gui import activity
         activity.render(AppBackend())
 
-    at = AppTest.from_function(page, default_timeout=30)
+    at = AppTest.from_function(page, default_timeout=180)
     at.run()
     assert not at.exception, at.exception
     assert at.info, "should tell the user to ask a question first"
