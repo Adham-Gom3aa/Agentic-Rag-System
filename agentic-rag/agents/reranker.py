@@ -19,7 +19,7 @@ import re
 
 from agents.base_agent import BaseAgent
 from core.contracts import AgentName, RerankResult, SharedState
-from rag.search import tokenize
+from rag.search import simple_stem, tokenize
 
 WEIGHT_RETRIEVAL = 0.6
 WEIGHT_KEYWORDS = 0.3
@@ -42,8 +42,20 @@ def document_name_words(doc_name):
     words = set()
     for word in re.findall(r"[a-z0-9]+", stem.lower()):
         if word not in GENERIC_NAME_WORDS:
-            words.add(word)
+          words.add(simple_stem(word))
     return words
+
+
+ASKS_FOR_NUMBER = re.compile(r"\bhow (many|much)\b", re.IGNORECASE)
+WEIGHT_NUMBER = 0.15
+
+
+def question_asks_for_number(question_text):
+    return ASKS_FOR_NUMBER.search(question_text) is not None
+
+
+def chunk_has_number(chunk_text):
+    return re.search(r"\d", chunk_text) is not None
 
 
 def keyword_share(keywords, chunk_text):
@@ -85,6 +97,8 @@ class Reranker(BaseAgent):
         if best_retrieval_score <= 0.0:
             best_retrieval_score = 1.0
 
+        asks_for_number = question_asks_for_number(state.effective_question)
+
         for scored in candidates:
             retrieval_part = scored.score / best_retrieval_score
             keyword_part = keyword_share(keywords, scored.chunk.text)
@@ -92,6 +106,8 @@ class Reranker(BaseAgent):
             scored.rerank_score = (WEIGHT_RETRIEVAL * retrieval_part
                                    + WEIGHT_KEYWORDS * keyword_part
                                    + WEIGHT_DOCUMENT_NAME * name_part)
+            if asks_for_number and chunk_has_number(scored.chunk.text):
+                scored.rerank_score += WEIGHT_NUMBER
         candidates.sort(key=lambda scored: -(scored.rerank_score or 0.0))
 
         settings = state.settings
