@@ -55,3 +55,61 @@ def test_broken_file_gives_clear_error(tmp_path):
     bad.write_text(json.dumps([{"id": "q1"}]), encoding="utf-8")
     with pytest.raises(ValueError):
         load_test_questions(bad)
+
+        
+
+# ---- run_questions -----------------------------------------------------------
+
+from core.contracts import ChatResponse
+from eval.run_eval import run_questions
+
+
+def _fake_response(text="ok"):
+    return ChatResponse(session_id="s", run_id="r", outcome=RunOutcome.ANSWERED, text=text,
+                        citations=[], grounded=False, events=[], latency_ms=1.0,
+                        agent_calls=1, retrieval_rounds=0)
+
+
+def test_run_questions_answers_every_question():
+    questions = load_test_questions()
+    out = run_questions(questions, lambda q, h, s: _fake_response())
+    assert set(out) == {q.id for q in questions}
+
+
+def test_follow_up_shares_session_and_sees_history():
+    questions = load_test_questions()
+    seen = {}
+
+    def runner(question, history, session_id):
+        seen[question] = (session_id, len(history))
+        return _fake_response()
+
+    run_questions(questions, runner)
+    first = next(q for q in questions if q.id == "q02")
+    follow = next(q for q in questions if q.id == "q17")
+    assert seen[follow.question][0] == seen[first.question][0]   # same session
+    assert seen[follow.question][1] == 2                         # sees q02 + its answer
+
+
+def test_normal_questions_get_fresh_sessions_without_history():
+    questions = load_test_questions()
+    seen = {}
+
+    def runner(question, history, session_id):
+        seen[question] = (session_id, len(history))
+        return _fake_response()
+
+    run_questions(questions, runner)
+    q01 = next(q for q in questions if q.id == "q01")
+    assert seen[q01.question][1] == 0
+
+
+def test_a_crashing_runner_does_not_stop_the_run():
+    questions = load_test_questions()
+
+    def runner(question, history, session_id):
+        raise RuntimeError("boom")
+
+    out = run_questions(questions, runner)
+    assert len(out) == len(questions)
+    assert all(r.outcome == RunOutcome.FAILED for r in out.values())
