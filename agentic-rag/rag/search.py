@@ -29,6 +29,9 @@ BM25_K1 = 1.5
 BM25_B = 0.75
 RRF_K = 60
 
+GENERIC_NAME_WORDS = {"rules", "rule", "game", "games", "instructions", "instruction",
+                      "pdf", "classic", "card", "house", "official"}
+
 STOP_WORDS = {
     "a", "an", "the", "and", "or", "of", "to", "in", "on", "at", "is", "are", "was", "were",
     "be", "it", "its", "this", "that", "with", "for", "as", "by", "from", "do", "does", "can",
@@ -46,6 +49,31 @@ def tokenize(text):
         if token not in STOP_WORDS:
             tokens.append(token)
     return tokens
+
+def distinctive_name_words(document_name):
+    """The words of a file name that identify the game (Sorry!-Game.pdf -> ['sorry'])."""
+    file_stem = document_name.rsplit(".", 1)[0]
+    name_words = []
+    for word in re.findall(r"[a-z0-9]+", file_stem.lower()):
+        if word in STOP_WORDS:
+            continue
+        if word in GENERIC_NAME_WORDS:
+            continue
+        name_words.append(word)
+    return name_words
+
+
+def query_names_document(query_words, name_words):
+    """True when the question mentions the game: all of a short name, or 2+ words of a long one."""
+    if len(name_words) == 0:
+        return False
+    matched_count = 0
+    for word in name_words:
+        if word in query_words:
+            matched_count += 1
+    if len(name_words) <= 2:
+        return matched_count == len(name_words)
+    return matched_count >= 2
 
 
 def cosine_similarity(vector_a, vector_b):
@@ -170,6 +198,19 @@ class Searcher:
         self._bm25_index = None
         self._bm25_signature = None
 
+    def _boost_named_documents(self, query, scores):
+        """Lift every chunk of a rulebook whose game name appears in the question."""
+        boosted_scores = list(scores)
+        best_score = max(boosted_scores)
+        if best_score <= 0:
+            return boosted_scores
+        query_words = set(tokenize(query))
+        for position, chunk in enumerate(self.store.chunks):
+            name_words = distinctive_name_words(chunk.doc_name)
+            if query_names_document(query_words, name_words):
+                boosted_scores[position] = boosted_scores[position] + best_score
+        return boosted_scores
+
     def _bm25(self):
         signature = tuple(chunk.chunk_id for chunk in self.store.chunks)
         if self._bm25_index is None or signature != self._bm25_signature:
@@ -214,6 +255,8 @@ class Searcher:
             final_scores = fuse_normalized_sum(semantic_list, keyword_list, semantic_weight)
         else:
             final_scores = fuse_rrf(semantic_list, keyword_list)
+
+        final_scores = self._boost_named_documents(query, final_scores)
 
         results = []
         for rank_index, position in enumerate(rank_positions(final_scores)[:top_k]):

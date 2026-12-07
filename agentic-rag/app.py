@@ -20,6 +20,11 @@ Until it does, its tab shows "coming soon".
 
 from __future__ import annotations
 
+import os
+
+os.environ["USE_TF"] = "0"
+os.environ["TRANSFORMERS_NO_TF"] = "1"
+
 import importlib
 from typing import Optional
 
@@ -154,6 +159,7 @@ class AppBackend:
         try:
             if self.knowledge_base:
                 self.knowledge_base.ensure_index()
+                self.knowledge_base.store._load_model()
         except Exception as exc:  # noqa: BLE001 - show it on the Knowledge Base screen
             self.kb_error = f"{type(exc).__name__}: {exc}"
 
@@ -222,7 +228,7 @@ def main() -> None:
                        layout="wide")
     apply_style()
 
-    @st.cache_resource          # one backend for the whole app, kept between reruns
+    @st.cache_resource(show_spinner="Loading the rulebooks and the search model (first start takes a while)...")
     def get_backend() -> AppBackend:
         backend = AppBackend()
         backend.prepare()
