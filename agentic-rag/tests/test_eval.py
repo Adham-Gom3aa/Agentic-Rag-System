@@ -113,3 +113,149 @@ def test_a_crashing_runner_does_not_stop_the_run():
     out = run_questions(questions, runner)
     assert len(out) == len(questions)
     assert all(r.outcome == RunOutcome.FAILED for r in out.values())
+
+    
+
+# ---- metrics in code ---------------------------------------------------------
+
+from core.contracts import Citation, EvalMode
+from eval.run_eval import (build_case_result, citation_validity, cited_expected_doc,
+                           correct_abstention)
+
+
+def _q(qid):
+    return next(q for q in load_test_questions() if q.id == qid)
+
+
+def _resp(outcome=RunOutcome.ANSWERED, citations=None):
+    r = _fake_response()
+    r.outcome = outcome
+    r.citations = citations or []
+    return r
+
+
+def _cit(doc_name="UNO.pdf"):
+    return Citation(chunk_id="doc_uno_c0001", doc_id="doc_uno", doc_name=doc_name,
+                    page=1, excerpt="text")
+
+
+def test_citation_validity_none_without_citations():
+    assert citation_validity(_resp()) is None
+
+
+def test_citation_validity_full_for_good_citations():
+    assert citation_validity(_resp(citations=[_cit()])) == 1.0
+
+
+def test_cited_expected_doc_matches_file_name():
+    assert cited_expected_doc(_resp(citations=[_cit("UNO.pdf")]), _q("q01")) is True
+    assert cited_expected_doc(_resp(citations=[_cit("MONOPOLY.pdf")]), _q("q01")) is False
+    assert cited_expected_doc(_resp(), _q("q21")) is None
+
+
+def test_correct_abstention_for_unanswerable():
+    q = _q("q24")
+    assert correct_abstention(_resp(RunOutcome.INSUFFICIENT_EVIDENCE), q) is True
+    assert correct_abstention(_resp(RunOutcome.ANSWERED), q) is False
+    assert correct_abstention(_resp(), _q("q01")) is None
+
+
+def test_build_case_result_direct_llm_has_no_retrieval_metrics():
+    case = build_case_result(_q("q01"), EvalMode.DIRECT_LLM, _resp(), correctness=1.0)
+    assert case.citation_validity is None
+    assert case.retrieval_rounds is None
+    assert case.faithfulness is None
+    assert case.passed is True
+
+
+def test_build_case_result_wrong_abstention_fails_with_reason():
+    case = build_case_result(_q("q27"), EvalMode.DIRECT_LLM, _resp(RunOutcome.ANSWERED))
+    assert case.passed is False
+    assert "expected insufficient_evidence" in case.failure_reason
+
+    
+
+
+
+# ---- LLM judge ---------------------------------------------------------------
+
+from core.llm import FakeLLM
+from eval.run_eval import judge_correctness, judge_faithfulness
+
+
+def test_judge_correctness_returns_score_from_llm():
+    llm = FakeLLM(['{"score": 1.0, "reason": "same facts"}'])
+    result = judge_correctness(llm, _q("q01"), _resp())
+    assert result.score == 1.0
+
+
+def test_judge_snaps_odd_scores_to_the_rubric():
+    llm = FakeLLM(['{"score": 0.7, "reason": "mostly"}'])
+    assert judge_correctness(llm, _q("q01"), _resp()).score == 0.5
+
+
+def test_judge_with_invalid_json_gives_zero():
+    llm = FakeLLM(["not json"])
+    result = judge_correctness(llm, _q("q01"), _resp())
+    assert result.score == 0.0
+    assert "judge failed" in result.reason
+
+
+def test_judge_correctness_skips_llm_without_reference():
+    llm = FakeLLM(['{"score": 1.0}'])
+    assert judge_correctness(llm, _q("q21"), _resp()).score == 0.0
+    assert llm.calls == 0
+
+
+def test_judge_faithfulness_none_without_citations():
+    llm = FakeLLM(['{"score": 1.0}'])
+    assert judge_faithfulness(llm, _resp(), lambda cid: None) is None
+    assert llm.calls == 0
+
+
+def test_judge_faithfulness_uses_cited_chunks():
+    llm = FakeLLM(['{"score": 1.0, "reason": "supported"}'])
+    result = judge_faithfulness(llm, _resp(citations=[_cit()]), lambda cid: None)
+    assert result.score == 1.0
+    assert "doc_uno_c0001" in " ".join(m["content"] for m in llm.prompts[0])
+
+    
+
+# ---- run_evaluation ----------------------------------------------------------
+
+from eval.run_eval import run_evaluation
+
+
+def _judge_llm():
+    return FakeLLM(['{"score": 1.0, "reason": "ok"}'])
+
+
+def test_run_evaluation_builds_report_for_every_mode():
+    runner = lambda q, h, s: _fake_response()
+    runners = {m: runner for m in EvalMode}
+    report = run_evaluation(list(EvalMode), runners, _judge_llm(), lambda cid: None,
+                            save=False)
+    questions = load_test_questions()
+    assert [s.mode for s in report.summaries] == list(EvalMode)
+    assert len(report.cases) == 3 * len(questions)
+    assert all(s.num_questions == len(questions) for s in report.summaries)
+
+
+def test_direct_llm_summary_has_na_retrieval_metrics():
+    runners = {EvalMode.DIRECT_LLM: lambda q, h, s: _fake_response()}
+    report = run_evaluation([EvalMode.DIRECT_LLM], runners, _judge_llm(), lambda cid: None,
+                            save=False)
+    summary = report.summaries[0]
+    assert summary.avg_faithfulness is None
+    assert summary.avg_citation_validity is None
+    assert summary.avg_retrieval_rounds is None
+
+
+def test_run_evaluation_saves_a_json_file(tmp_path, monkeypatch):
+    import eval.run_eval as module
+    monkeypatch.setattr(module, "RESULTS_DIR", tmp_path)
+    runners = {EvalMode.DIRECT_LLM: lambda q, h, s: _fake_response()}
+    run_evaluation([EvalMode.DIRECT_LLM], runners, _judge_llm(), lambda cid: None)
+    files = list(tmp_path.glob("report_*.json"))
+    assert len(files) == 1
+    assert json.loads(files[0].read_text(encoding="utf-8"))["summaries"]

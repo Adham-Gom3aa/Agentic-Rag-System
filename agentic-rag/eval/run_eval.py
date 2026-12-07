@@ -171,3 +171,226 @@ def run_questions(questions: list[TestQuestion], runner: Runner) -> dict[str, Ch
         sessions[q.id] = session_id
         responses[q.id] = response
     return responses
+
+
+
+# ---------------------------------------------------------------------------
+# Part 4a: metrics computed in code (no LLM needed)
+# ---------------------------------------------------------------------------
+
+import re
+
+from core.contracts import EvalCaseResult
+
+_MARKER = re.compile(r"\[([A-Za-z0-9]+_[A-Za-z0-9_]+)\]")
+
+
+def citation_validity(response: ChatResponse) -> Optional[float]:
+    """Share of citations that are real: the chunk_id exists and its doc_name
+    is not empty. Returns None when the answer has no citations."""
+    if not response.citations:
+        return None
+    ok = sum(1 for c in response.citations if c.chunk_id and c.doc_name and c.excerpt)
+    return ok / len(response.citations)
+
+
+def cited_expected_doc(response: ChatResponse, question: TestQuestion) -> Optional[bool]:
+    """Did the answer cite at least one of the expected documents?
+    expected_doc_ids holds FILE NAMES (e.g. 'UNO.pdf'), so we compare doc_name.
+    Returns None when the question expects no document."""
+    if not question.expected_doc_ids:
+        return None
+    expected = {d.lower() for d in question.expected_doc_ids}
+    return any(c.doc_name.lower() in expected for c in response.citations)
+
+
+def correct_abstention(response: ChatResponse, question: TestQuestion) -> Optional[bool]:
+    """For unanswerable / ambiguous questions: did the system refuse the right way?
+    Returns None for normal questions."""
+    if question.type not in (QuestionType.AMBIGUOUS, QuestionType.UNANSWERABLE):
+        return None
+    return response.outcome == question.expected_outcome
+
+
+def build_case_result(question: TestQuestion, mode: EvalMode, response: ChatResponse,
+                      correctness: float = 0.0, faithfulness: Optional[float] = None
+                      ) -> EvalCaseResult:
+    """Combine the response with the metrics into one EvalCaseResult."""
+    is_direct = mode == EvalMode.DIRECT_LLM
+    abstained = correct_abstention(response, question)
+
+    if abstained is not None:                       # unanswerable / ambiguous
+        passed = abstained
+        reason = None if passed else (
+            f"expected {question.expected_outcome.value}, got {response.outcome.value}")
+        correctness = 1.0 if abstained else 0.0
+    else:                                           # answerable
+        passed = response.outcome == RunOutcome.ANSWERED and correctness >= 0.5
+        reason = None
+        if not passed:
+            reason = (f"outcome {response.outcome.value}"
+                      if response.outcome != RunOutcome.ANSWERED
+                      else f"low correctness ({correctness:.2f})")
+
+    return EvalCaseResult(
+        question_id=question.id, mode=mode, answer_text=response.text,
+        outcome=response.outcome, correctness=correctness,
+        correct_abstention=abstained,
+        faithfulness=None if is_direct else faithfulness,
+        citation_validity=None if is_direct else citation_validity(response),
+        latency_ms=response.latency_ms, agent_calls=response.agent_calls,
+        retrieval_rounds=None if is_direct else response.retrieval_rounds,
+        tokens_used=response.tokens_used, passed=passed, failure_reason=reason)
+
+
+
+# ---------------------------------------------------------------------------
+# Part 4b: LLM judge for correctness and faithfulness
+# ---------------------------------------------------------------------------
+
+from dataclasses import dataclass
+
+
+@dataclass
+class JudgeScore:
+    score: float            # 0.0, 0.5 or 1.0
+    reason: str = ""
+
+
+CORRECTNESS_PROMPT = """You grade answers to questions about board and card game rules.
+You get a question, a REFERENCE answer (the truth) and a CANDIDATE answer.
+
+Rubric:
+- 1.0: the candidate gives the same key facts as the reference (wording may differ).
+- 0.5: the candidate is partly right: some key facts match, others are missing or wrong.
+- 0.0: the candidate is wrong, contradicts the reference, or does not answer.
+Compare facts only. Ignore style and length. Numbers must match.
+
+Return JSON: {"score": 0.0 | 0.5 | 1.0, "reason": "one short sentence"}"""
+
+FAITHFULNESS_PROMPT = """You check whether an answer is supported by the evidence.
+You get an ANSWER and the EVIDENCE chunks it cites.
+
+Rubric:
+- 1.0: every factual claim in the answer is supported by the evidence.
+- 0.5: most claims are supported, but at least one claim is not in the evidence.
+- 0.0: the answer is mostly unsupported or contradicts the evidence.
+Use ONLY the evidence, never your own knowledge.
+
+Return JSON: {"score": 0.0 | 0.5 | 1.0, "reason": "one short sentence"}"""
+
+
+def _judge(llm: LLMClient, system: str, user: str) -> JudgeScore:
+    try:
+        raw = llm.complete_json(user, schema=_JudgeReply, system=system)
+    except Exception as exc:  # noqa: BLE001 - a broken judge call must not stop the run
+        return JudgeScore(0.0, f"judge failed: {type(exc).__name__}")
+    score = min((0.0, 0.5, 1.0), key=lambda v: abs(v - float(raw.score)))   # snap to the rubric
+    return JudgeScore(score, raw.reason)
+
+
+@dataclass
+class _JudgeReply:
+    score: float
+    reason: str = ""
+
+
+def judge_correctness(llm: LLMClient, question: TestQuestion, response: ChatResponse) -> JudgeScore:
+    """Compare the answer with the reference answer."""
+    if not question.reference_answer:
+        return JudgeScore(0.0, "no reference answer")
+    user = (f"Question:\n{question.question}\n\n"
+            f"REFERENCE answer:\n{question.reference_answer}\n\n"
+            f"CANDIDATE answer:\n{response.text}")
+    return _judge(llm, CORRECTNESS_PROMPT, user)
+
+
+def judge_faithfulness(llm: LLMClient, response: ChatResponse, get_chunk) -> Optional[JudgeScore]:
+    """Is the answer supported by the chunks it cites? None when there are no citations.
+    get_chunk(chunk_id) -> Chunk or None (the backend's get_chunk)."""
+    if not response.citations:
+        return None
+    blocks = []
+    for c in response.citations:
+        chunk = get_chunk(c.chunk_id)
+        text = chunk.text if chunk else c.excerpt
+        blocks.append(f"[{c.chunk_id}] ({c.doc_name})\n{' '.join(text.split())[:700]}")
+    user = f"ANSWER:\n{response.text}\n\nEVIDENCE:\n" + "\n\n".join(blocks)
+    return _judge(llm, FAITHFULNESS_PROMPT, user)
+
+
+
+# ---------------------------------------------------------------------------
+# Part 5: run_evaluation() - ties everything together
+# ---------------------------------------------------------------------------
+
+import json as _json
+from datetime import datetime
+
+from core.contracts import EvalReport, EvalSummary, to_dict
+
+RESULTS_DIR = Path(__file__).with_name("results")
+
+
+def _avg(values: list) -> Optional[float]:
+    values = [v for v in values if v is not None]
+    return round(sum(values) / len(values), 3) if values else None
+
+
+def summarize(mode: EvalMode, cases: list[EvalCaseResult]) -> EvalSummary:
+    """Average the case results of ONE mode."""
+    abstention = [1.0 if c.correct_abstention else 0.0
+                  for c in cases if c.correct_abstention is not None]
+    tokens = [c.tokens_used for c in cases if c.tokens_used]
+    return EvalSummary(
+        mode=mode, num_questions=len(cases),
+        avg_correctness=_avg([c.correctness for c in cases]) or 0.0,
+        abstention_accuracy=_avg(abstention),
+        avg_faithfulness=_avg([c.faithfulness for c in cases]),
+        avg_citation_validity=_avg([c.citation_validity for c in cases]),
+        avg_latency_ms=_avg([c.latency_ms for c in cases]) or 0.0,
+        avg_agent_calls=_avg([c.agent_calls for c in cases]) or 0.0,
+        avg_retrieval_rounds=_avg([c.retrieval_rounds for c in cases]),
+        total_tokens=sum(tokens) if tokens else None)
+
+
+def evaluate_mode(mode: EvalMode, questions: list[TestQuestion], runner: Runner,
+                  judge_llm: LLMClient, get_chunk) -> list[EvalCaseResult]:
+    """Run all questions with one mode and score every answer."""
+    responses = run_questions(questions, runner)
+    cases = []
+    for q in questions:
+        response = responses[q.id]
+        correctness, faithfulness = 0.0, None
+        if q.reference_answer and response.outcome == RunOutcome.ANSWERED:
+            correctness = judge_correctness(judge_llm, q, response).score
+        if mode != EvalMode.DIRECT_LLM:
+            judged = judge_faithfulness(judge_llm, response, get_chunk)
+            faithfulness = judged.score if judged else None
+        cases.append(build_case_result(q, mode, response, correctness, faithfulness))
+    return cases
+
+
+def run_evaluation(modes: list[EvalMode], runners: dict[EvalMode, Runner], judge_llm: LLMClient,
+                   get_chunk, model_name: str = "", questions: Optional[list[TestQuestion]] = None,
+                   save: bool = True) -> EvalReport:
+    """Evaluate each requested mode on the same questions and return one report.
+
+    runners: {EvalMode: runner(question, history, session_id) -> ChatResponse}
+    """
+    questions = questions or load_test_questions()
+    all_cases: list[EvalCaseResult] = []
+    summaries: list[EvalSummary] = []
+    for mode in modes:
+        cases = evaluate_mode(mode, questions, runners[mode], judge_llm, get_chunk)
+        all_cases.extend(cases)
+        summaries.append(summarize(mode, cases))
+
+    report = EvalReport(model_name=model_name or judge_llm.model,
+                        summaries=summaries, cases=all_cases)
+    if save:
+        RESULTS_DIR.mkdir(exist_ok=True)
+        name = datetime.now().strftime("report_%Y%m%d_%H%M%S.json")
+        (RESULTS_DIR / name).write_text(_json.dumps(to_dict(report), indent=2, ensure_ascii=False),
+                                        encoding="utf-8")
+    return report
