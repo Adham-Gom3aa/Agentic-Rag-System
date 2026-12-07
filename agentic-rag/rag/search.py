@@ -42,14 +42,23 @@ STOP_WORDS = {
 # ---------------------------------------------------------------------------
 # Text and similarity
 # ---------------------------------------------------------------------------
+def simple_stem(word):
+    """Strip a plural ending so 'trains' and 'train' match (cars -> car, queries -> query)."""
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def tokenize(text):
-    """Lowercase words and numbers, without stop words."""
+    """Lowercase words and numbers, without stop words, plurals removed."""
     tokens = []
     for token in re.findall(r"[a-z0-9]+", text.lower()):
         if token not in STOP_WORDS:
-            tokens.append(token)
+            tokens.append(simple_stem(token))
     return tokens
-
+  
 def distinctive_name_words(document_name):
     """The words of a file name that identify the game (Sorry!-Game.pdf -> ['sorry'])."""
     file_stem = document_name.rsplit(".", 1)[0]
@@ -59,7 +68,7 @@ def distinctive_name_words(document_name):
             continue
         if word in GENERIC_NAME_WORDS:
             continue
-        name_words.append(word)
+        name_words.append(simple_stem(word))
     return name_words
 
 
