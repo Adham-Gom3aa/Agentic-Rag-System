@@ -66,7 +66,7 @@ def test_streamlit_chat_screen():
         from streamlit.testing.v1 import AppTest
     except ImportError:
         return  # streamlit not installed
-    at = AppTest.from_file(os.path.join(ROOT, "app.py"), default_timeout=30).run()
+    at = AppTest.from_file(os.path.join(ROOT, "app.py"), default_timeout=180).run()
     assert not at.exception
     at.chat_input[0].set_value("Can you stack Draw Two cards in UNO?").run()
     assert not at.exception

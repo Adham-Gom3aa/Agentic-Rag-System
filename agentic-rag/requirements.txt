@@ -1,7 +1,11 @@
-# Core (foundation code uses only the standard library)
+# Core
 numpy
 pypdf                    # PDF text extraction (M4)
-sentence-transformers    # pretrained embedding model (M4)
-pytest                   # running tests
-# GUI: add the library the team picks (e.g. streamlit or gradio)
-streamlit                # GUI (run: streamlit run app.py)
+pymupdf                  # fallback for pages pypdf cannot read (M4)
+sentence-transformers    # pretrained embedding model all-MiniLM-L6-v2 (M4)
+
+# GUI
+streamlit                # run: python -m streamlit run app.py
+
+# Tests
+pytest

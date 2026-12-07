@@ -25,7 +25,7 @@ EXAMPLES = [
     ("Catan", "What happens when a 7 is rolled?"),
     ("Monopoly", "How do you get out of jail?"),
     ("Chess", "When is castling allowed?"),
-    ("Scrabble", "Is there a bonus for using all 7 tiles?"),
+    ("Scrabble", "How many tiles does each player take at the start?"),
     ("Ticket to Ride", "How many trains does each player start with?"),
 ]
 GAME_FILTERS = ["Any game", "UNO", "Monopoly", "Catan", "Chess", "Scrabble", "Risk", "Clue"]

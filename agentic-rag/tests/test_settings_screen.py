@@ -67,10 +67,10 @@ def test_overlap_larger_than_chunk_size_is_rejected(tmp_path):
 def test_valid_change_is_saved_without_rebuild(tmp_path):
     app, path, calls = open_screen(tmp_path)
     app.run()
-    field(app, "top_k").set_value("8")
+    field(app, "top_k").set_value("9")
     app.button[0].click().run()
     assert not app.error and any("top_k" in s.value for s in app.success)
-    assert SettingsService(path).get_settings().top_k == 8
+    assert SettingsService(path).get_settings().top_k == 9
     assert calls == []
 
 
@@ -99,5 +99,5 @@ def test_reset_restores_defaults(tmp_path):
     assert field(app, "top_k").value == "9"
     app.button[1].click().run()
     assert SettingsService(path).get_settings() == RetrievalSettings()
-    assert app.text_input(key="setting_top_k_1").value == "5"
+    assert app.text_input(key="setting_top_k_1").value == "8"
     assert any("reset" in s.value.lower() for s in app.success)

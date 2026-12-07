@@ -7,7 +7,7 @@ Catan Rules.pdf | Catan | Klaus Teuber / Catan Studio (Mayfair Games) | TODO: ad
 Clue-Game-Classic.pdf | Clue (classic) | Hasbro | TODO: add download page
 clue-card-game.pdf | Clue Card Game | Hasbro | TODO: add download page
 JENGA-Game.pdf | Jenga | Hasbro (Parker Brothers) | TODO: add download page
-LawsOfChess.pdf | Chess (FIDE Laws of Chess) | FIDE | TODO: add download page
+laws-of-chess.pdf | Chess (FIDE Laws of Chess) | FIDE | TODO: add download page
 MONOPOLY.pdf | Monopoly (classic) | Hasbro | TODO: add download page
 monopoly-deal.pdf | Monopoly Deal | Hasbro | TODO: add download page
 PHASE 10.pdf | Phase 10 | Mattel | TODO: add download page
@@ -18,7 +18,7 @@ Ticket to Ride.pdf | Ticket to Ride | Days of Wonder | TODO: add download page
 UNO.pdf | UNO | Mattel | https://service.mattel.com/instruction_sheets/CGJ06-Eng.PDF
 UNO FLIP.pdf | UNO Flip | Mattel | TODO: add download page
 UNO with house rules.pdf | UNO (house rules edition) | Mattel | TODO: add download page
-battelship.pdf | Battleship | Hasbro | TODO: add download page
+battleship.pdf | Battleship | Hasbro | TODO: add download page
 connect-4-game-instructions.pdf | Connect 4 | Hasbro | TODO: add download page
 exploding-kittens.pdf | Exploding Kittens | Exploding Kittens, Inc. (not printed; from the title) | TODO: add download page
 trivial-pursuit-family-edition-game.pdf | Trivial Pursuit Family Edition | Hasbro | TODO: add download page

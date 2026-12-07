@@ -8,14 +8,14 @@ Two jobs:
 Run the app:
     streamlit run app.py
 
-Agents: for each agent, app.py loads the REAL class from its file
-(e.g. class Router in agents/router.py). If it isn't written yet, a demo
-agent from agents/demo_agents.py is used instead, so the app always runs.
-Real class names expected:
+Agents: for each agent, app.py loads the real class from its file
+(e.g. class Router in agents/router.py). If a class cannot be loaded, the app
+stops with a clear message saying which agent and why.
+Class names expected:
     Router, Planner, Rewriter, Retriever, Reranker, Grader, Generator, Verifier
 
 Screens: each gui/<screen>.py must define   render(backend)  .
-Until it does, its tab shows "coming soon".
+A screen without it shows an "under development" card.
 """
 
 from __future__ import annotations
@@ -28,11 +28,11 @@ os.environ["TRANSFORMERS_NO_TF"] = "1"
 import importlib
 from typing import Optional
 
-from agents.demo_agents import DEMO_AGENTS
 from agents.supervisor import Supervisor
 from core.contracts import (AgentName, Chunk, ChatResponse, DocumentInfo, IndexStats, Message,
-                            RetrievalSettings, Session, UploadResult, new_id)
+                            RetrievalSettings, Session, UploadResult)
 from core.llm import get_llm
+from core.memory import ConversationMemory
 from gui.settings import SettingsService
 
 # file + class name for each real agent
@@ -81,19 +81,21 @@ def _load_tools(knowledge_base=None, get_settings=None):
 
 
 def _load_agents(tools) -> tuple[dict, dict[AgentName, str]]:
-    """Real agent if its class exists, otherwise the demo one.
-    Returns (agents, {agent: "real" | "demo" | "demo (error: ...)"})."""
+    """Load the real class of every agent.
+    Returns (agents, {agent: "real"}). Stops with a clear error if one is missing."""
     llm = get_llm()
     agents, status = {}, {}
     for name, (module_name, class_name) in AGENT_CLASSES.items():
         try:
-            cls = getattr(importlib.import_module(module_name), class_name, None)
-            label = "real" if cls else "demo"
+            module = importlib.import_module(module_name)
         except Exception as exc:  # noqa: BLE001
-            cls, label = None, f"demo (error: {type(exc).__name__})"
-        cls = cls or DEMO_AGENTS[name]
+            raise RuntimeError(f"Agent {name.value} could not be loaded from "
+                               f"{module_name}: {type(exc).__name__}: {exc}") from exc
+        cls = getattr(module, class_name, None)
+        if cls is None:
+            raise RuntimeError(f"Agent {name.value}: class {class_name} not found in {module_name}")
         agents[name] = cls(llm=llm, tools=tools)
-        status[name] = label
+        status[name] = "real"
     return agents, status
 
 
@@ -102,9 +104,8 @@ def _load_agents(tools) -> tuple[dict, dict[AgentName, str]]:
 # ---------------------------------------------------------------------------
 
 class AppBackend:
-    """Holds the sessions, settings and the Supervisor.
-    Chat functions are M1's; other members add theirs here
-    (e.g. M4: upload_document, list_documents, remove_document, rebuild_index, index_stats)."""
+    """Holds the chat history (core/memory.py), the settings and the Supervisor.
+    The screens call only the functions of this class."""
 
     def __init__(self, supervisor: Optional[Supervisor] = None):
         self._settings = SettingsService(rebuild_index=self._rebuild_if_available)
@@ -118,34 +119,26 @@ class AppBackend:
             self.agent_status = {}
         self.supervisor = supervisor
         self.tools = tools
-        # Temporary in-memory history. M6 replaces this with core/memory.py.
-        self._sessions: dict[str, Session] = {}
+        # Chat history lives in M6's ConversationMemory (RAM only; to keep chats
+        # between restarts use ConversationMemory(persist_dir=config.SESSIONS_DIR)).
+        self.memory = ConversationMemory()
         self._last_response: dict[str, ChatResponse] = {}
 
     # ---- Chat (M1) ---------------------------------------------------------
     def new_session(self) -> Session:
-        session = Session(session_id=new_id("s_"))
-        self._sessions[session.session_id] = session
-        return session
+        return self.memory.new_session()
 
     def get_history(self, session_id: str) -> list[Message]:
-        session = self._sessions.get(session_id)
-        return list(session.messages) if session else []
+        return self.memory.get_history(session_id)
 
     def clear_history(self, session_id: str) -> None:
-        if session_id in self._sessions:
-            self._sessions[session_id].messages.clear()
+        self.memory.clear_history(session_id)
         self._last_response.pop(session_id, None)
 
     def ask(self, session_id: str, question: str) -> ChatResponse:
-        session = self._sessions.get(session_id) or self._create(session_id)
-        history = list(session.messages)                     # earlier turns only
+        history = self.memory.get_history(session_id)        # earlier turns only
         response = self.supervisor.run(question, session_id, history, self.get_settings())
-
-        session.messages.append(Message(role="user", content=question))
-        session.messages.append(Message(role="assistant", content=response.text,
-                                        citations=response.citations,
-                                        outcome=response.outcome))
+        self.memory.add_turn(session_id, question, response)
         self._last_response[session_id] = response
         return response
 
@@ -199,12 +192,6 @@ class AppBackend:
         rebuild = getattr(self, "rebuild_index", None)       # M4 adds rebuild_index() to this class
         if rebuild:
             rebuild()
-
-    # ------------------------------------------------------------------------
-    def _create(self, session_id: str) -> Session:
-        session = Session(session_id=session_id)
-        self._sessions[session_id] = session
-        return session
 
 
 # ---------------------------------------------------------------------------
@@ -260,7 +247,7 @@ def main() -> None:
                   for n, s in backend.agent_status.items()]
         badges.append(chip("search", "ok" if backend.real_search else "muted"))
         st.markdown(" ".join(badges), unsafe_allow_html=True)
-        st.caption("Gold: live component · Grey: placeholder")
+        st.caption("Gold: live component · Grey: not loaded")
 
     tabs = st.tabs([title for title, _, _ in SCREENS])
     for tab, (title, module_name, owner) in zip(tabs, SCREENS):

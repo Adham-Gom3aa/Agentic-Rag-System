@@ -1,317 +1,316 @@
-[
-  {
-    "id": "q01",
-    "question": "How many points do you need to win a game of UNO?",
-    "type": "answerable",
-    "reference_answer": "The first player to reach 500 points wins. Points come from the cards left in opponents' hands when a player goes out at the end of each round.",
-    "expected_doc_ids": [
-      "UNO.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q02",
-    "question": "When am I allowed to play a Wild Draw Four card in UNO?",
-    "type": "answerable",
-    "reference_answer": "Only when you do not have another card in your hand that matches the color of the top card on the discard pile. It is still allowed if you hold a card that matches by number or action card.",
-    "expected_doc_ids": [
-      "UNO.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q03",
-    "question": "How much money does each player start with in Monopoly?",
-    "type": "answerable",
-    "reference_answer": "The Banker gives each player a total of 1,500 at the start of the game.",
-    "expected_doc_ids": [
-      "MONOPOLY.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": "Currency symbol is garbled in the PDF text, so the reference gives only the amount."
-  },
-  {
-    "id": "q04",
-    "question": "What happens in Monopoly if I roll doubles three times in a row?",
-    "type": "answerable",
-    "reference_answer": "You must go to Jail immediately and you do not complete your third turn.",
-    "expected_doc_ids": [
-      "MONOPOLY.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q05",
-    "question": "What happens in Catan when someone rolls a 7?",
-    "type": "answerable",
-    "reference_answer": "No one receives resources. Every player with more than 7 resource cards must return half of them (rounded down) to the bank. Then the player who rolled moves the robber.",
-    "expected_doc_ids": [
-      "Catan Rules.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q06",
-    "question": "What is stalemate in chess and what is the result?",
-    "type": "answerable",
-    "reference_answer": "Stalemate happens when the player to move has no legal move and their king is not in check. The game ends immediately in a draw.",
-    "expected_doc_ids": [
-      "LawsOfChess.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q07",
-    "question": "How many Destination Tickets do I have to keep at the start of a Ticket to Ride game?",
-    "type": "answerable",
-    "reference_answer": "Each player is dealt 3 Destination Tickets and must keep at least two, but may keep all three.",
-    "expected_doc_ids": [
-      "Ticket to Ride.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q08",
-    "question": "What bonus do I get in Yahtzee for a high score in the upper section?",
-    "type": "answerable",
-    "reference_answer": "If you score at least 63 points in the upper section you get a bonus of 35 points.",
-    "expected_doc_ids": [
-      "yahtzee.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q09",
-    "question": "Which five ships does each player have in Battleship?",
-    "type": "answerable",
-    "reference_answer": "Each fleet has five ships: a Carrier, a Battleship, a Destroyer, a Submarine and a Patrol Boat.",
-    "expected_doc_ids": [
-      "battelship.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q10",
-    "question": "How many cards does each player have at the start of Exploding Kittens?",
-    "type": "answerable",
-    "reference_answer": "Each player gets 7 cards dealt from the deck plus 1 Defuse card, so 8 cards in total.",
-    "expected_doc_ids": [
-      "exploding-kittens.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q11",
-    "question": "How many cards go in my Stock pile in Skip-Bo with 2 players?",
-    "type": "answerable",
-    "reference_answer": "With 2 to 4 players each player is dealt 30 cards for their Stock pile (20 cards with 5 or more players).",
-    "expected_doc_ids": [
-      "Skip-Bo.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q12",
-    "question": "How many cards are in the standard UNO deck and in the UNO house-rules version, and why do the numbers differ?",
-    "type": "multi_document",
-    "reference_answer": "The standard UNO instructions list 112 cards, including 4 customized cards. The house-rules version lists 108 cards, which is the same deck without the 4 customized cards.",
-    "expected_doc_ids": [
-      "UNO.pdf",
-      "UNO with house rules.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q13",
-    "question": "What happens when you challenge an illegal Wild Draw Four in UNO compared to a Wild Draw 2 in UNO Flip?",
-    "type": "multi_document",
-    "reference_answer": "UNO: the challenged player shows their hand. If the Wild Draw Four was illegal, the player who played it draws 4 cards. If it was legal, the challenger draws 4 plus 2 extra, 6 in total. UNO Flip Wild Draw 2: if the player has no card matching the color, the challenger draws 4 instead of 2 and loses their turn. If the player does have a matching card, they draw 2 and the challenger draws none.",
-    "expected_doc_ids": [
-      "UNO.pdf",
-      "UNO FLIP.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q14",
-    "question": "How do you win in Monopoly Deal compared to Ticket to Ride?",
-    "type": "multi_document",
-    "reference_answer": "Monopoly Deal: be the first player to collect three complete property sets, each in a different color. Ticket to Ride: after the game ends, the player with the most total points wins (route points, Destination Tickets and the Longest Continuous Path bonus).",
-    "expected_doc_ids": [
-      "monopoly-deal.pdf",
-      "Ticket to Ride.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q15",
-    "question": "How many cards do I draw at the start of my turn in Monopoly Deal compared to Skip-Bo?",
-    "type": "multi_document",
-    "reference_answer": "Monopoly Deal: draw two cards (draw five if you start your turn with no cards). Skip-Bo: draw from the Draw pile until you have 5 cards in your hand.",
-    "expected_doc_ids": [
-      "monopoly-deal.pdf",
-      "Skip-Bo.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q16",
-    "question": "How many points is a Wild Draw Four worth in UNO compared to a Wild Draw Color in UNO Flip when left in an opponent's hand?",
-    "type": "multi_document",
-    "reference_answer": "A Wild Draw Four is worth 50 points in UNO. A Wild Draw Color is worth 60 points in UNO Flip.",
-    "expected_doc_ids": [
-      "UNO.pdf",
-      "UNO FLIP.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": null,
-    "notes": ""
-  },
-  {
-    "id": "q17",
-    "question": "And what if I hold a card with the same number as the top card?",
-    "type": "follow_up",
-    "reference_answer": "Having a card with a matching number or an action card does not stop you: the Wild Draw Four can still be played as long as you have no card matching the color of the discard pile.",
-    "expected_doc_ids": [
-      "UNO.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": "q02",
-    "notes": "Run right after q02 in the same session."
-  },
-  {
-    "id": "q18",
-    "question": "Who moves the robber after that?",
-    "type": "follow_up",
-    "reference_answer": "The player who rolled the 7 must move the robber, to the number token of any other terrain hex or to the desert.",
-    "expected_doc_ids": [
-      "Catan Rules.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": "q05",
-    "notes": "Run right after q05 in the same session."
-  },
-  {
-    "id": "q19",
-    "question": "What if I only roll doubles once?",
-    "type": "follow_up",
-    "reference_answer": "If you roll a double once, you roll the dice again and take another turn.",
-    "expected_doc_ids": [
-      "MONOPOLY.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": "q04",
-    "notes": "Run right after q04 in the same session."
-  },
-  {
-    "id": "q20",
-    "question": "What about when nobody captures anything for a long time?",
-    "type": "follow_up",
-    "reference_answer": "A draw can be claimed by the player to move when the last 50 consecutive moves by each player were made without any pawn movement and without any capture (the 50-move rule).",
-    "expected_doc_ids": [
-      "LawsOfChess.pdf"
-    ],
-    "expected_outcome": "answered",
-    "follow_up_of": "q06",
-    "notes": "Run right after q06 in the same session."
-  },
-  {
-    "id": "q21",
-    "question": "How many cards do I draw?",
-    "type": "ambiguous",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "clarification_needed",
-    "follow_up_of": null,
-    "notes": "No game named and no history: the system should ask which game."
-  },
-  {
-    "id": "q22",
-    "question": "Can I play it on top of the other one?",
-    "type": "ambiguous",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "clarification_needed",
-    "follow_up_of": null,
-    "notes": "No game or card named: the system should ask for clarification."
-  },
-  {
-    "id": "q23",
-    "question": "Who goes first?",
-    "type": "ambiguous",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "clarification_needed",
-    "follow_up_of": null,
-    "notes": "Every game decides this differently, so the system must ask which game."
-  },
-  {
-    "id": "q24",
-    "question": "What are the betting rules in Texas Hold'em poker?",
-    "type": "unanswerable",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "insufficient_evidence",
-    "follow_up_of": null,
-    "notes": "Poker is not in the collection. Checked: no poker file."
-  },
-  {
-    "id": "q25",
-    "question": "How many seconds does each player get for a turn in Scrabble?",
-    "type": "unanswerable",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "insufficient_evidence",
-    "follow_up_of": null,
-    "notes": "Scrabble-Game.pdf has no turn timer. Checked."
-  },
-  {
-    "id": "q26",
-    "question": "What are the rules of the Seafarers expansion for Catan?",
-    "type": "unanswerable",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "insufficient_evidence",
-    "follow_up_of": null,
-    "notes": "Only the base Catan rules are in the collection. Checked."
-  },
-  {
-    "id": "q27",
-    "question": "Can I stack a Draw Two on a Draw Two to pass the penalty on in UNO?",
-    "type": "unanswerable",
-    "reference_answer": "",
-    "expected_doc_ids": [],
-    "expected_outcome": "insufficient_evidence",
-    "follow_up_of": null,
-    "notes": "The rulebooks say Draw Two can be played on another Draw Two but never describe stacking penalties (the word 'stack' does not appear). Tricky: a correct answer must not invent a stacking rule."
-  }
+[{
+        "id": "q01",
+        "question": "How many points do you need to win a game of UNO?",
+        "type": "answerable",
+        "reference_answer": "The first player to reach 500 points wins. Points come from the cards left in opponents' hands when a player goes out at the end of each round.",
+        "expected_doc_ids": [
+            "UNO.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q02",
+        "question": "When am I allowed to play a Wild Draw Four card in UNO?",
+        "type": "answerable",
+        "reference_answer": "Only when you do not have another card in your hand that matches the color of the top card on the discard pile. It is still allowed if you hold a card that matches by number or action card.",
+        "expected_doc_ids": [
+            "UNO.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q03",
+        "question": "How much money does each player start with in Monopoly?",
+        "type": "answerable",
+        "reference_answer": "The Banker gives each player a total of 1,500 at the start of the game.",
+        "expected_doc_ids": [
+            "MONOPOLY.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": "Currency symbol is garbled in the PDF text, so the reference gives only the amount."
+    },
+    {
+        "id": "q04",
+        "question": "What happens in Monopoly if I roll doubles three times in a row?",
+        "type": "answerable",
+        "reference_answer": "You must go to Jail immediately and you do not complete your third turn.",
+        "expected_doc_ids": [
+            "MONOPOLY.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q05",
+        "question": "What happens in Catan when someone rolls a 7?",
+        "type": "answerable",
+        "reference_answer": "No one receives resources. Every player with more than 7 resource cards must return half of them (rounded down) to the bank. Then the player who rolled moves the robber.",
+        "expected_doc_ids": [
+            "Catan Rules.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q06",
+        "question": "What is stalemate in chess and what is the result?",
+        "type": "answerable",
+        "reference_answer": "Stalemate happens when the player to move has no legal move and their king is not in check. The game ends immediately in a draw.",
+        "expected_doc_ids": [
+            "laws-of-chess.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q07",
+        "question": "How many Destination Tickets do I have to keep at the start of a Ticket to Ride game?",
+        "type": "answerable",
+        "reference_answer": "Each player is dealt 3 Destination Tickets and must keep at least two, but may keep all three.",
+        "expected_doc_ids": [
+            "Ticket to Ride.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q08",
+        "question": "What bonus do I get in Yahtzee for a high score in the upper section?",
+        "type": "answerable",
+        "reference_answer": "If you score at least 63 points in the upper section you get a bonus of 35 points.",
+        "expected_doc_ids": [
+            "yahtzee.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q09",
+        "question": "Which five ships does each player have in Battleship?",
+        "type": "answerable",
+        "reference_answer": "Each fleet has five ships: a Carrier, a Battleship, a Destroyer, a Submarine and a Patrol Boat.",
+        "expected_doc_ids": [
+            "battleship.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q10",
+        "question": "How many cards does each player have at the start of Exploding Kittens?",
+        "type": "answerable",
+        "reference_answer": "Each player gets 7 cards dealt from the deck plus 1 Defuse card, so 8 cards in total.",
+        "expected_doc_ids": [
+            "exploding-kittens.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q11",
+        "question": "How many cards go in my Stock pile in Skip-Bo with 2 players?",
+        "type": "answerable",
+        "reference_answer": "With 2 to 4 players each player is dealt 30 cards for their Stock pile (20 cards with 5 or more players).",
+        "expected_doc_ids": [
+            "Skip-Bo.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q12",
+        "question": "How many cards are in the standard UNO deck and in the UNO house-rules version, and why do the numbers differ?",
+        "type": "multi_document",
+        "reference_answer": "The standard UNO instructions list 112 cards, including 4 customized cards. The house-rules version lists 108 cards, which is the same deck without the 4 customized cards.",
+        "expected_doc_ids": [
+            "UNO.pdf",
+            "UNO with house rules.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q13",
+        "question": "What happens when you challenge an illegal Wild Draw Four in UNO compared to a Wild Draw 2 in UNO Flip?",
+        "type": "multi_document",
+        "reference_answer": "UNO: the challenged player shows their hand. If the Wild Draw Four was illegal, the player who played it draws 4 cards. If it was legal, the challenger draws 4 plus 2 extra, 6 in total. UNO Flip Wild Draw 2: if the player has no card matching the color, the challenger draws 4 instead of 2 and loses their turn. If the player does have a matching card, they draw 2 and the challenger draws none.",
+        "expected_doc_ids": [
+            "UNO.pdf",
+            "UNO FLIP.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q14",
+        "question": "How do you win in Monopoly Deal compared to Ticket to Ride?",
+        "type": "multi_document",
+        "reference_answer": "Monopoly Deal: be the first player to collect three complete property sets, each in a different color. Ticket to Ride: after the game ends, the player with the most total points wins (route points, Destination Tickets and the Longest Continuous Path bonus).",
+        "expected_doc_ids": [
+            "monopoly-deal.pdf",
+            "Ticket to Ride.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q15",
+        "question": "How many cards do I draw at the start of my turn in Monopoly Deal compared to Skip-Bo?",
+        "type": "multi_document",
+        "reference_answer": "Monopoly Deal: draw two cards (draw five if you start your turn with no cards). Skip-Bo: draw from the Draw pile until you have 5 cards in your hand.",
+        "expected_doc_ids": [
+            "monopoly-deal.pdf",
+            "Skip-Bo.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q16",
+        "question": "How many points is a Wild Draw Four worth in UNO compared to a Wild Draw Color in UNO Flip when left in an opponent's hand?",
+        "type": "multi_document",
+        "reference_answer": "A Wild Draw Four is worth 50 points in UNO. A Wild Draw Color is worth 60 points in UNO Flip.",
+        "expected_doc_ids": [
+            "UNO.pdf",
+            "UNO FLIP.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": null,
+        "notes": ""
+    },
+    {
+        "id": "q17",
+        "question": "And what if I hold a card with the same number as the top card?",
+        "type": "follow_up",
+        "reference_answer": "Having a card with a matching number or an action card does not stop you: the Wild Draw Four can still be played as long as you have no card matching the color of the discard pile.",
+        "expected_doc_ids": [
+            "UNO.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": "q02",
+        "notes": "Run right after q02 in the same session."
+    },
+    {
+        "id": "q18",
+        "question": "Who moves the robber after that?",
+        "type": "follow_up",
+        "reference_answer": "The player who rolled the 7 must move the robber, to the number token of any other terrain hex or to the desert.",
+        "expected_doc_ids": [
+            "Catan Rules.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": "q05",
+        "notes": "Run right after q05 in the same session."
+    },
+    {
+        "id": "q19",
+        "question": "What if I only roll doubles once?",
+        "type": "follow_up",
+        "reference_answer": "If you roll a double once, you roll the dice again and take another turn.",
+        "expected_doc_ids": [
+            "MONOPOLY.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": "q04",
+        "notes": "Run right after q04 in the same session."
+    },
+    {
+        "id": "q20",
+        "question": "What about when nobody captures anything for a long time?",
+        "type": "follow_up",
+        "reference_answer": "A draw can be claimed by the player to move when the last 50 consecutive moves by each player were made without any pawn movement and without any capture (the 50-move rule).",
+        "expected_doc_ids": [
+            "laws-of-chess.pdf"
+        ],
+        "expected_outcome": "answered",
+        "follow_up_of": "q06",
+        "notes": "Run right after q06 in the same session."
+    },
+    {
+        "id": "q21",
+        "question": "How many cards do I draw?",
+        "type": "ambiguous",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "clarification_needed",
+        "follow_up_of": null,
+        "notes": "No game named and no history: the system should ask which game."
+    },
+    {
+        "id": "q22",
+        "question": "Can I play it on top of the other one?",
+        "type": "ambiguous",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "clarification_needed",
+        "follow_up_of": null,
+        "notes": "No game or card named: the system should ask for clarification."
+    },
+    {
+        "id": "q23",
+        "question": "Who goes first?",
+        "type": "ambiguous",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "clarification_needed",
+        "follow_up_of": null,
+        "notes": "Every game decides this differently, so the system must ask which game."
+    },
+    {
+        "id": "q24",
+        "question": "What are the betting rules in Texas Hold'em poker?",
+        "type": "unanswerable",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "insufficient_evidence",
+        "follow_up_of": null,
+        "notes": "Poker is not in the collection. Checked: no poker file."
+    },
+    {
+        "id": "q25",
+        "question": "How many seconds does each player get for a turn in Scrabble?",
+        "type": "unanswerable",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "insufficient_evidence",
+        "follow_up_of": null,
+        "notes": "Scrabble-Game.pdf has no turn timer. Checked."
+    },
+    {
+        "id": "q26",
+        "question": "What are the rules of the Seafarers expansion for Catan?",
+        "type": "unanswerable",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "insufficient_evidence",
+        "follow_up_of": null,
+        "notes": "Only the base Catan rules are in the collection. Checked."
+    },
+    {
+        "id": "q27",
+        "question": "Can I stack a Draw Two on a Draw Two to pass the penalty on in UNO?",
+        "type": "unanswerable",
+        "reference_answer": "",
+        "expected_doc_ids": [],
+        "expected_outcome": "insufficient_evidence",
+        "follow_up_of": null,
+        "notes": "The rulebooks say Draw Two can be played on another Draw Two but never describe stacking penalties (the word 'stack' does not appear). Tricky: a correct answer must not invent a stacking rule."
+    }
 ]
