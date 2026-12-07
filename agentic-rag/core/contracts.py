@@ -245,7 +245,7 @@ class IndexStats:
 @dataclass
 class RetrievalSettings:
     """Screen 5. Changing chunk_size or chunk_overlap requires an index rebuild."""
-    top_k: int = 5                     # final evidence kept after reranking
+    top_k: int = 8                     # final evidence kept after reranking
     candidate_k: int = 20              # candidates fetched before reranking
     mode: RetrievalMode = RetrievalMode.HYBRID
     fusion: FusionMethod = FusionMethod.RRF
