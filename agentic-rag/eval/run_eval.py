@@ -136,13 +136,23 @@ from core.contracts import QuestionType, new_id
 # A runner answers one question: runner(question_text, history, session_id) -> ChatResponse
 Runner = Callable[[str, list, str], ChatResponse]
 
+# Free API keys allow only a few calls per minute (HTTP 429).
+PAUSE_BETWEEN_QUESTIONS = 5.0      # seconds of calm between two questions
+RETRY_WAITS = (20, 40, 60)         # seconds to wait before each retry after a 429
+
+
+def _rate_limited(response: ChatResponse) -> bool:
+    return response.outcome == RunOutcome.FAILED and "429" in (response.text or "")
+
 
 def run_questions(questions: list[TestQuestion], runner: Runner) -> dict[str, ChatResponse]:
     """Run every question in order with ONE mode (runner).
 
     A normal question gets a fresh session and empty history.
     A follow-up continues the session of the question it follows, so the
-    system can see the earlier turns. Returns {question_id: ChatResponse}.
+    system can see the earlier turns. If a call fails with HTTP 429 it waits
+    and retries (a normal question retries in a fresh session so the failed
+    attempt does not pollute the history). Returns {question_id: ChatResponse}.
     """
     responses: dict[str, ChatResponse] = {}
     sessions: dict[str, str] = {}              # question id -> its session id
@@ -157,6 +167,13 @@ def run_questions(questions: list[TestQuestion], runner: Runner) -> dict[str, Ch
 
         try:
             response = runner(q.question, history, session_id)
+            for wait in RETRY_WAITS:
+                if not _rate_limited(response):
+                    break
+                time.sleep(wait)
+                if q.type != QuestionType.FOLLOW_UP:
+                    session_id = new_id("eval_")
+                response = runner(q.question, history, session_id)
         except Exception as exc:  # noqa: BLE001 - one broken question must not stop the run
             response = ChatResponse(
                 session_id=session_id, run_id="error", outcome=RunOutcome.FAILED,
@@ -170,6 +187,7 @@ def run_questions(questions: list[TestQuestion], runner: Runner) -> dict[str, Ch
                     citations=response.citations, outcome=response.outcome)]
         sessions[q.id] = session_id
         responses[q.id] = response
+        time.sleep(PAUSE_BETWEEN_QUESTIONS)
     return responses
 
 
@@ -280,19 +298,27 @@ Use ONLY the evidence, never your own knowledge.
 Return JSON: {"score": 0.0 | 0.5 | 1.0, "reason": "one short sentence"}"""
 
 
-def _judge(llm: LLMClient, system: str, user: str) -> JudgeScore:
-    try:
-        raw = llm.complete_json(user, schema=_JudgeReply, system=system)
-    except Exception as exc:  # noqa: BLE001 - a broken judge call must not stop the run
-        return JudgeScore(0.0, f"judge failed: {type(exc).__name__}")
-    score = min((0.0, 0.5, 1.0), key=lambda v: abs(v - float(raw.score)))   # snap to the rubric
-    return JudgeScore(score, raw.reason)
-
-
 @dataclass
 class _JudgeReply:
     score: float
     reason: str = ""
+
+
+def _judge(llm: LLMClient, system: str, user: str) -> JudgeScore:
+    raw = None
+    for wait in (0,) + tuple(RETRY_WAITS):
+        if wait:
+            time.sleep(wait)                      # rate limit (429): wait and try again
+        try:
+            raw = llm.complete_json(user, schema=_JudgeReply, system=system)
+            break
+        except Exception as exc:  # noqa: BLE001 - a broken judge call must not stop the run
+            if "429" not in str(exc):
+                return JudgeScore(0.0, f"judge failed: {type(exc).__name__}")
+    if raw is None:
+        return JudgeScore(0.0, "judge failed: rate limit (429)")
+    score = min((0.0, 0.5, 1.0), key=lambda v: abs(v - float(raw.score)))   # snap to the rubric
+    return JudgeScore(score, raw.reason)
 
 
 def judge_correctness(llm: LLMClient, question: TestQuestion, response: ChatResponse) -> JudgeScore:
@@ -368,6 +394,7 @@ def evaluate_mode(mode: EvalMode, questions: list[TestQuestion], runner: Runner,
             judged = judge_faithfulness(judge_llm, response, get_chunk)
             faithfulness = judged.score if judged else None
         cases.append(build_case_result(q, mode, response, correctness, faithfulness))
+        time.sleep(PAUSE_BETWEEN_QUESTIONS)       # keep the judge calls under the rate limit
     return cases
 
 

@@ -13,6 +13,9 @@ import pytest
 from core.contracts import QuestionType, RunOutcome, TestQuestion
 from eval.run_eval import load_test_questions
 
+import eval.run_eval as _run_eval_module
+_run_eval_module.PAUSE_BETWEEN_QUESTIONS = 0.0     # no waiting in tests
+
 
 def test_loads_all_questions():
     questions = load_test_questions()
@@ -56,7 +59,6 @@ def test_broken_file_gives_clear_error(tmp_path):
     with pytest.raises(ValueError):
         load_test_questions(bad)
 
-        
 
 # ---- run_questions -----------------------------------------------------------
 
@@ -114,7 +116,6 @@ def test_a_crashing_runner_does_not_stop_the_run():
     assert len(out) == len(questions)
     assert all(r.outcome == RunOutcome.FAILED for r in out.values())
 
-    
 
 # ---- metrics in code ---------------------------------------------------------
 
@@ -173,9 +174,6 @@ def test_build_case_result_wrong_abstention_fails_with_reason():
     assert case.passed is False
     assert "expected insufficient_evidence" in case.failure_reason
 
-    
-
-
 
 # ---- LLM judge ---------------------------------------------------------------
 
@@ -219,7 +217,6 @@ def test_judge_faithfulness_uses_cited_chunks():
     assert result.score == 1.0
     assert "doc_uno_c0001" in " ".join(m["content"] for m in llm.prompts[0])
 
-    
 
 # ---- run_evaluation ----------------------------------------------------------
 
