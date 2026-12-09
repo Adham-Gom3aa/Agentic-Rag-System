@@ -1,0 +1,2281 @@
+{
+  "results": {
+    "direct_llm|q03": {
+      "case": {
+        "question_id": "q03",
+        "mode": "direct_llm",
+        "answer_text": "In standard Monopoly, each player starts with **$1,500**. \n\nThe breakdown is as follows:\n* 2 of $500\n* 2 of $100\n* 2 of $50\n* 6 of $20\n* 5 of $10\n* 5 of $5\n* 5 of $1",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 2908.3,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 186,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:10:58"
+    },
+    "direct_llm|q02": {
+      "case": {
+        "question_id": "q02",
+        "mode": "direct_llm",
+        "answer_text": "You can play a Wild Draw Four **only when you have no other card in your hand that matches the color** of the top card on the discard pile. \n\n*Note: You may still play a Wild Draw Four if you have matching number or action cards (like Skip or Reverse) of a different color, as long as you do not have a card matching the current color.*",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 3641.3,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 302,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:10:59"
+    },
+    "direct_llm|q06": {
+      "case": {
+        "question_id": "q06",
+        "mode": "direct_llm",
+        "answer_text": "**Stalemate** is a situation in chess where the player whose turn it is to move has **no legal moves** available, and their king is **not in check**. \n\n**Result:** The game immediately ends in a **draw** (a tie). Neither player wins.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 650.8,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 436,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:03"
+    },
+    "direct_llm|q01": {
+      "case": {
+        "question_id": "q01",
+        "mode": "direct_llm",
+        "answer_text": "To win a standard game of UNO, a player must score **500 points**. \n\nPoints are accumulated over multiple rounds by being the first player to go out and scoring points based on the cards left in your opponents' hands.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 7360.8,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1536,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:03"
+    },
+    "direct_llm|q04": {
+      "case": {
+        "question_id": "q04",
+        "mode": "direct_llm",
+        "answer_text": "If you roll doubles three times in a row, you must **go directly to Jail**. Do not pass \"Go\" and do not collect $200.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 1592.2,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 71,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:05"
+    },
+    "direct_llm|q17": {
+      "case": {
+        "question_id": "q17",
+        "mode": "direct_llm",
+        "answer_text": "If you hold a card with the **same number** (but a different color) as the top card of the discard pile, **you can still play the Wild Draw Four**, provided you do not have any cards matching the *color* of the top card. \n\nThe only thing that legally prevents you from playing a Wild Draw Four is holding a card that matches the current color in play. Matching numbers or symbols of *other* colors do not stop you from playing it.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 1081.5,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 324,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:08"
+    },
+    "direct_llm|q05": {
+      "case": {
+        "question_id": "q05",
+        "mode": "direct_llm",
+        "answer_text": "When a 7 is rolled in *Catan*, the following happens:\n\n1. **Resource Check:** Any player with more than **7 cards** in their hand must discard half of them (rounded down).\n2. **Move the Robber:** The active player must move the Robber pawn to any hex of their choice (it cannot stay on its current hex). \n3. **Steal:** The active player steals one random resource card from a player who has a settlement or city adjacent to that hex. \n\nNo resources are produced on a 7.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 6592.0,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1451,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:10"
+    },
+    "direct_llm|q20": {
+      "case": {
+        "question_id": "q20",
+        "mode": "direct_llm",
+        "answer_text": "That is called a **draw by the 50-move rule**. \n\nIf **50 consecutive moves** pass for both players without a single capture and without a single pawn being moved, either player can claim a draw (or the game is automatically a draw in some formats). \n\nAdditionally, there is the **75-move rule**, where the game is automatically drawn even without a player claiming it if 75 moves pass without a capture or pawn move.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 7141.1,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1236,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:11"
+    },
+    "direct_llm|q18": {
+      "case": {
+        "question_id": "q18",
+        "mode": "direct_llm",
+        "answer_text": "The player who rolled the 7 moves the robber and steals the card.",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 654.0,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 535,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:11"
+    },
+    "direct_llm|q07": {
+      "case": {
+        "question_id": "q07",
+        "mode": "direct_llm",
+        "answer_text": "At the start of *Ticket to Ride*, you must keep **at least 2** of the 3 Destination Tickets you are dealt, but you may choose to keep all 3 if you wish.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 768.7,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 84,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:14"
+    },
+    "direct_llm|q19": {
+      "case": {
+        "question_id": "q19",
+        "mode": "direct_llm",
+        "answer_text": "If you roll doubles once, you **move your token** the sum of the dice and then **get to take another turn**.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 8982.5,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 2124,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:14"
+    },
+    "direct_llm|q09": {
+      "case": {
+        "question_id": "q09",
+        "mode": "direct_llm",
+        "answer_text": "In the standard game of Battleship, each player has the following five ships:\n\n1. **Carrier** (5 holes/pegs)\n2. **Battleship** (4 holes/pegs)\n3. **Destroyer** (3 holes/pegs)\n4. **Submarine** (3 holes/pegs)\n5. **Patrol Boat** (or Destroyer in some editions) (2 holes/pegs)",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 873.1,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 566,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:16"
+    },
+    "direct_llm|q12": {
+      "case": {
+        "question_id": "q12",
+        "mode": "direct_llm",
+        "answer_text": "**Card Counts:**\n* **Standard UNO Deck:** 108 cards.\n* **UNO \"House-Rules\" / Official Customisable Deck:** Usually **112 cards** (includes 4 blank wild cards).\n\n**Why the numbers differ:**\nThe standard 108-card deck consists of four color suits (Red, Yellow, Green, Blue) containing numbers 0–9 and action cards (Skip, Reverse, Draw Two), plus Wild and Wild Draw Four cards. \n\nThe 112-card count includes **four extra blank cards** that Mattel officially introduced to allow players to write in their own custom house rules (e.g., \"Skip Everyone,\" \"Draw 10,\" or \"Trade Hands\").",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 1982.0,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 205,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:17"
+    },
+    "direct_llm|q14": {
+      "case": {
+        "question_id": "q14",
+        "mode": "direct_llm",
+        "answer_text": "In **Monopoly Deal**, you win by being the first player to successfully collect **3 complete property sets** of different colors.\n\nIn **Ticket to Ride**, you win by having the **most total points** at the end of the game, which are earned by claiming train routes, completing secret Destination Tickets, and (usually) having the longest continuous path of tracks.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 933.1,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 112,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:19"
+    },
+    "direct_llm|q08": {
+      "case": {
+        "question_id": "q08",
+        "mode": "direct_llm",
+        "answer_text": "You get a **35-point bonus** if the total score of the upper section is **63 or higher**.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 4623.0,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1644,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:21"
+    },
+    "direct_llm|q16": {
+      "case": {
+        "question_id": "q16",
+        "mode": "direct_llm",
+        "answer_text": "In standard **UNO**, a **Wild Draw Four** left in an opponent's hand is worth **50 points**.\n\nIn **UNO Flip**, a **Wild Draw Color** (the equivalent dark-side card) left in an opponent's hand is worth **60 points**.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 819.2,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 112,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:24"
+    },
+    "direct_llm|q21": {
+      "case": {
+        "question_id": "q21",
+        "mode": "direct_llm",
+        "answer_text": "That depends entirely on which game you are playing! \n\nIf you can tell me the name of the game, I'd be happy to tell you how many cards to draw.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 517.1,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 68,
+        "passed": false,
+        "failure_reason": "expected clarification_needed, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:24"
+    },
+    "direct_llm|q10": {
+      "case": {
+        "question_id": "q10",
+        "mode": "direct_llm",
+        "answer_text": "At the start of Exploding Kittens, each player is dealt **4 cards**, plus **1 Defuse card**, for a total of **5 cards** to begin the game.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 1009.7,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 206,
+        "passed": false,
+        "failure_reason": "low correctness (0.00)"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:28"
+    },
+    "direct_llm|q11": {
+      "case": {
+        "question_id": "q11",
+        "mode": "direct_llm",
+        "answer_text": "In a 2-player game of Skip-Bo, each player gets **30 cards** in their Stock pile.",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 6355.6,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1754,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:31"
+    },
+    "direct_llm|q23": {
+      "case": {
+        "question_id": "q23",
+        "mode": "direct_llm",
+        "answer_text": "It depends on the specific game, as rules vary. However, common methods for deciding who goes first include:\n\n* **The youngest player** (very common in family games).\n* **The player who most recently did a relevant activity** (e.g., the last person to travel in *Ticket to Ride*).\n* **The player holding a specific token** (like the First Player marker).\n* **A random draw** (rolling the highest dice number, flipping a coin, or drawing cards). \n\nIf you have a specific game in mind, let me know and I can tell you its exact rule!",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 3881.8,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 648,
+        "passed": false,
+        "failure_reason": "expected clarification_needed, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:31"
+    },
+    "direct_llm|q15": {
+      "case": {
+        "question_id": "q15",
+        "mode": "direct_llm",
+        "answer_text": "* **Monopoly Deal:** You draw **2 cards** at the start of your turn.\n* **Skip-Bo:** You draw until you have **5 cards** in your hand at the start of your turn (unless you already have 5 or more).",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 5243.4,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 946,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:32"
+    },
+    "direct_llm|q22": {
+      "case": {
+        "question_id": "q22",
+        "mode": "direct_llm",
+        "answer_text": "That depends entirely on the game you are playing! \n\nCould you tell me the name of the game? (For example, in *Uno*, you can play a card on top of another if they match by color or number. In *Dobble*, you play when you spot a matching symbol.)",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 8929.8,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1456,
+        "passed": false,
+        "failure_reason": "expected clarification_needed, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:33"
+    },
+    "direct_llm|q13": {
+      "case": {
+        "question_id": "q13",
+        "mode": "direct_llm",
+        "answer_text": "In **classic UNO**, if you challenge a **Wild Draw Four** and the player *did* have a matching color in their hand (making it an illegal play), that player must draw the 4 cards instead of you, and you draw 0. If the play was legal (they had no matching color), you must draw the 4 cards plus an additional 2 cards (6 total).\n\nIn **UNO Flip**, there is no \"Wild Draw Four,\" but there is a **Wild Draw Color** card (which forces the next player to draw until they hit a specific color). If challenged and found illegal, the offender draws 2 cards, and the challenger draws 0. If legal, the challenger draws 2 cards *plus* keeps drawing until they hit the named color.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 13431.6,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 2336,
+        "passed": false,
+        "failure_reason": "low correctness (0.00)"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:33"
+    },
+    "direct_llm|q24": {
+      "case": {
+        "question_id": "q24",
+        "mode": "direct_llm",
+        "answer_text": "In Texas Hold'em, betting takes place over four rounds: pre-flop, the flop, the turn, and the river. \n\nThe standard betting rules and actions are:\n\n*   **Blinds:** Before cards are dealt, the two players to the left of the dealer button post forced bets called the **small blind** and **big blind** to create a starting pot.\n*   **Check:** Pass the action to the next player without betting (only allowed if no one has bet in the current round).\n*   **Bet:** Wager chips; other players must match this amount to stay in the hand.\n*   **Call:** Match the exact amount of a previous bet or raise.\n*   **Raise:** Increase the size of an existing bet.\n*   **Fold:** Give up your cards and forfeit any chips already put into the pot.\n\n**Betting Limits:**\n*   **No-Limit:** Players can bet any or all of their remaining chips at any time (an \"all-in\").\n*   **Pot-Limit:** A player's maximum bet cannot exceed the total size of the current pot.\n*   **Fixed-Limit:** Bets and raises are capped at a set, predetermined amount for each round.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 2652.8,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 1366,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:34"
+    },
+    "direct_llm|q25": {
+      "case": {
+        "question_id": "q25",
+        "mode": "direct_llm",
+        "answer_text": "Officially, tournament Scrabble gives each player a total of **25 minutes** for the entire game (tracked with a chess clock). There is no specific time limit per individual turn, but if a player exceeds their total 25 minutes, they receive point penalties and eventually forfeit. \n\nCasual games generally have no time limits at all.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 7788.2,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 5433,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:11:39"
+    },
+    "traditional_rag|q01": {
+      "case": {
+        "question_id": "q01",
+        "mode": "traditional_rag",
+        "answer_text": "To win a standard game of UNO, the first player to reach 500 points is the winner [uno_c0000] [uno_c0012]. Alternatively, using alternative scoring, the first player to reach 500 points wins, and the player with the lowest points is the winner [uno_c0012].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 0.5,
+        "citation_validity": 1.0,
+        "latency_ms": 964.4,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 2096,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0000",
+          "page": 1,
+          "excerpt": "Card Game Contents 112 Cards as follows: 19 Blue cards - 0 to 9 19 Green cards - 0 to 9 19 Red cards - 0 to 9 19 Yellow cards - 0 to 9 8 Draw Two cards - 2 each in blue, green, red and yellow 8 Reverse cards - 2 each in blue, green, red and yellow 8 Skip cards - 2 each in blue, green, red and …"
+        },
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0012",
+          "page": 1,
+          "excerpt": "Alternative Scoring and Winning Another way to score points is to keep a running tally of the points each player is left with at the end of each round."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:10"
+    },
+    "direct_llm|q27": {
+      "case": {
+        "question_id": "q27",
+        "mode": "direct_llm",
+        "answer_text": "**No**, by official standard UNO rules, you cannot stack a Draw Two on another Draw Two to pass the penalty to the next player. \n\n*(Note: Stacking is a very popular house rule, but officially, if a Draw Two is played against you, you must draw two cards and your turn is skipped.)*",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 8435.7,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 2877,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:12"
+    },
+    "traditional_rag|q02": {
+      "case": {
+        "question_id": "q02",
+        "mode": "traditional_rag",
+        "answer_text": "Based on the provided house rules and standard rules, a Wild Draw Four card can be played when you do not have a card in your hand that matches the colour on the DISCARD pile [uno_with_house_rules_c0006]. However, if you hold matching numbers or Action Cards, the Wild Draw Four card may still be played [uno_with_house_rules_c0006]. Additionally, under certain house rules, the next player may play another Wild Draw Four card consecutively if they have it [uno_with_house_rules_c0014] [uno_with_house_rules_c0015], or you may play one during your turn (though house rules may limit you to only one per turn unless playing consecutively) [uno_with_house_rules_c0015].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 0.5,
+        "citation_validity": 1.0,
+        "latency_ms": 5364.1,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 4113,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0006",
+          "page": 1,
+          "excerpt": "Unfortunately, the card can only be played when the player holding it does not have a card in their hand to match the colour on the DISCARD pile. If the player holds matching numbers or Action Cards, however, the Wild Draw Four card may be played."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0014",
+          "page": 1,
+          "excerpt": "Same rule applies to Wild Draw Four cards: When a player plays a Wild Draw Four card, the next player may play another Wild Draw Four card, causing the next player to draw 8 cards."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0015",
+          "page": 1,
+          "excerpt": "You can only play one Draw Two or Wild Draw Four during your turn, even though you may have multiples of these cards in your hand. Seven-O Uno Same rules as UNO, except: 1."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:12"
+    },
+    "traditional_rag|q03": {
+      "case": {
+        "question_id": "q03",
+        "mode": "traditional_rag",
+        "answer_text": "Each player starts with a total of a1,500, given by the Banker in a breakdown of x 5, x 1, x 2, x 1, x 1, x 4, and x 2 [monopoly_c0013].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 2698.7,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 1835,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "MONOPOLY.pdf",
+          "chunk_id": "monopoly_c0013",
+          "page": 2,
+          "excerpt": "Banker, give each player: x 5 x 1 x 2 x 1 x 1 x 4 x 2 (Total = a1,500) How do I get out of Jail? You have three options: 1."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:14"
+    },
+    "traditional_rag|q05": {
+      "case": {
+        "question_id": "q05",
+        "mode": "traditional_rag",
+        "answer_text": "When a “7” is rolled for resource production, none of the players receive resources [catan_rules_c0056]. Instead, the following happens:\n1. Each player counts their resource cards, and any player with more than 7 cards must choose and discard half of them (rounding down if holding an odd number) back to the supply stacks [catan_rules_c0057] [catan_rules_c0056].\n2. The player who rolled the “7” moves the robber to the number token of any other terrain hex or to the desert hex, which blocks that hex's resource production until the robber moves again [catan_rules_c0057] [catan_rules_c0056].\n3. The player who moved the robber may also take 1 resource card at random from one of the players who owns a settlement or city adjacent to the target terrain hex [catan_rules_c0056].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1616.1,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 3236,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0056",
+          "page": 11,
+          "excerpt": "Any player with more than 7 resource cards (i.e., 8 or more) must choose and discard half of them. Return discards to the supply stacks."
+        },
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0057",
+          "page": 11,
+          "excerpt": "(2) Then you (the player who rolled the “7”) must move the robber to the number token of any other terrain hex (or to the desert hex). This blocks the resource production of this hex, until the robber moves to another number token or the desert."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:19"
+    },
+    "traditional_rag|q04": {
+      "case": {
+        "question_id": "q04",
+        "mode": "traditional_rag",
+        "answer_text": "If you roll doubles three times in a row, you must immediately go to Jail, and your third turn is not completed [monopoly_c0009].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1576.9,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 1747,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "MONOPOLY.pdf",
+          "chunk_id": "monopoly_c0009",
+          "page": 2,
+          "excerpt": "If you roll doubles three times in a row, you must immediately go to Jail! Do not complete your third turn."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:19"
+    },
+    "direct_llm|q26": {
+      "case": {
+        "question_id": "q26",
+        "mode": "direct_llm",
+        "answer_text": "The **Catan: Seafarers** expansion adds water hexes, ships, and a seafaring element to the base game. Here are the core rules:\n\n* **Setup:** Scenarios are played on larger boards that include water hexes, islands, and sometimes a \"Fog Island\" where tiles are placed face-down until explored.\n* **Ships:** Ships are built on water paths (edges between water hexes, or between land and water) using **1 Sheep and 1 Wood**. Like roads, they must connect to your existing settlements, cities, or ships.\n* **Ship Movement:** Once per turn, you may relocate **one** of your placed ships, provided it is not part of an unbroken chain connected to a settlement/city. \n* **The Pirate:** Similar to the Robber, the Pirate blocks ships from being built or moved on his hex. He is moved by rolling a \"7\" or playing a Knight card.\n* **Gold Fields:** A new terrain type. When a Gold Field produces resources, adjacent players may take **any one resource** of their choice from the bank.\n* **New Victory Condition:** Most scenarios introduce new victory point goals (e.g., settling new islands or building through specific scenarios) alongside the standard 10 or 12 points needed to win.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 15109.6,
+        "agent_calls": 1,
+        "retrieval_rounds": null,
+        "tokens_used": 8700,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:19"
+    },
+    "traditional_rag|q18": {
+      "case": {
+        "question_id": "q18",
+        "mode": "traditional_rag",
+        "answer_text": "The player who rolled the \"7\" moves the robber [catan_rules_c0018] [catan_rules_c0057].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 2661.8,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 2556,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0018",
+          "page": 5,
+          "excerpt": "Instead, every player who has more than 7 resource cards must select half (rounded down) of his resource cards and return them to the bank. Then you must move the robber ."
+        },
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0057",
+          "page": 11,
+          "excerpt": "(2) Then you (the player who rolled the “7”) must move the robber to the number token of any other terrain hex (or to the desert hex). This blocks the resource production of this hex, until the robber moves to another number token or the desert."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:25"
+    },
+    "traditional_rag|q19": {
+      "case": {
+        "question_id": "q19",
+        "mode": "traditional_rag",
+        "answer_text": "If you roll a double once in Monopoly, you roll the dice again and take another turn [monopoly_c0009].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 3013.4,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 3889,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "MONOPOLY.pdf",
+          "chunk_id": "monopoly_c0009",
+          "page": 2,
+          "excerpt": "Roll the dice again and take another turn. Watch out!"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:29"
+    },
+    "traditional_rag|q07": {
+      "case": {
+        "question_id": "q07",
+        "mode": "traditional_rag",
+        "answer_text": "At the start of the game, each player must keep at least two Destination Tickets, but they may choose to keep all three [ticket_to_ride_c0003].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 3916.9,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 5150,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Ticket to Ride.pdf",
+          "chunk_id": "ticket_to_ride_c0003",
+          "page": 2,
+          "excerpt": "A player must keep at least two, but may keep all three if they choose. Any returned cards are placed on the bottom of the Destination Ticket deck."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:34"
+    },
+    "traditional_rag|q08": {
+      "case": {
+        "question_id": "q08",
+        "mode": "traditional_rag",
+        "answer_text": "If you score at least 63 points in the upper section, you get a bonus of 35 points [yahtzee_c0002] [yahtzee_c0003] [yahtzee_c0006].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 4842.7,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 4271,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "yahtzee.pdf",
+          "chunk_id": "yahtzee_c0002",
+          "page": 1,
+          "excerpt": "Don’t forget to add your 35-point bonus if you score at least 63 points in the upper section."
+        },
+        {
+          "doc_name": "yahtzee.pdf",
+          "chunk_id": "yahtzee_c0003",
+          "page": 1,
+          "excerpt": "Don’t forget to add your 35-point bonus if you score at least 63 points in the upper section. Each player rolls a die."
+        },
+        {
+          "doc_name": "yahtzee.pdf",
+          "chunk_id": "yahtzee_c0006",
+          "page": 2,
+          "excerpt": "     BONUS: If you score at least 63 points in the upper section, you get a bonus 35 points! To get to the bonus, you just need to roll three of each number."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:34"
+    },
+    "traditional_rag|q06": {
+      "case": {
+        "question_id": "q06",
+        "mode": "traditional_rag",
+        "answer_text": "A stalemate occurs when the player to move has no legal move and their king is not in check [laws_of_chess_c0020]. The result of a stalemate is that the game immediately ends in a draw, provided that the move producing the stalemate position was legal [laws_of_chess_c0021] [laws_of_chess_c0020].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 12673.2,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 11899,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0020",
+          "page": 8,
+          "excerpt": "The game is drawn when the player to move has no legal move and his king is not in check. The game is said to end in ‘stalemate’."
+        },
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0021",
+          "page": 8,
+          "excerpt": "This immediately ends the game, provided that the move producing the stalemate position was legal. b."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:35"
+    },
+    "traditional_rag|q17": {
+      "case": {
+        "question_id": "q17",
+        "mode": "traditional_rag",
+        "answer_text": "Based on standard UNO rules, you can play a card on your turn if it matches the number of the top card on the DISCARD pile [uno_c0002]. Under \"Jump-In Uno\" house rules, if you hold a card with an identical color and number to the top card, you may play it immediately even when it is not your turn [uno_with_house_rules_c0016].",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 11490.7,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 12159,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0002",
+          "page": 1,
+          "excerpt": "On your turn, you must match a card from your hand to the card on the top of the DISCARD pile, either by number, color or symbol (symbols represent Action Cards; see FUNCTIONS OF ACTION CARDS)."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0016",
+          "page": 1,
+          "excerpt": "Jump-In Uno Same rules as UNO, except: If you are holding the exact same card (identical colour and number) as the card on top of Discard Pile, you may play it immediately, regardless of whose turn it is."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:35"
+    },
+    "traditional_rag|q09": {
+      "case": {
+        "question_id": "q09",
+        "mode": "traditional_rag",
+        "answer_text": "Each player has a Carrier, a Battleship, a Destroyer, a Submarine, and a Patrol Boat [battleship_c0000].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1497.8,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 3921,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "battleship.pdf",
+          "chunk_id": "battleship_c0000",
+          "page": 1,
+          "excerpt": "Divide the 10 ships so both battle cases have one of each CARRIER, BATTLESHIP, DESTROYER, SUBMARINE, and PATROL BOAT. 2."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:37"
+    },
+    "traditional_rag|q10": {
+      "case": {
+        "question_id": "q10",
+        "mode": "traditional_rag",
+        "answer_text": "At the start of Exploding Kittens, each player has a total of 8 cards (7 dealt cards and 1 Defuse card) [exploding_kittens_c0000].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1089.0,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 3739,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "exploding-kittens.pdf",
+          "chunk_id": "exploding_kittens_c0000",
+          "page": 1,
+          "excerpt": "7 dealt cards and 1 defuse card. • Keep 1 less Exploding Kitten Card(s) than the number of players (e.g., if 3 players, keep 2 cards)."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:39"
+    },
+    "traditional_rag|q20": {
+      "case": {
+        "question_id": "q20",
+        "mode": "traditional_rag",
+        "answer_text": "When each player has made at least the last 50 consecutive moves without any pawn movement and without any capture, the game may be drawn, or it is drawn upon a correct claim by the player having the move [laws_of_chess_c0022] [laws_of_chess_c0044].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1386.2,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 5802,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0022",
+          "page": 8,
+          "excerpt": "The game may be drawn if each player has made at least the last 50 consecutive moves without the movement of any pawn and without any capture. (See Article 9.3)"
+        },
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0044",
+          "page": 13,
+          "excerpt": "he writes his move on his scoresheet and declares to the arbiter his intention to make this move, which shall result in the last 50 moves having been made by each player without the movement of any pawn and without any capture, or b."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:39"
+    },
+    "traditional_rag|q11": {
+      "case": {
+        "question_id": "q11",
+        "mode": "traditional_rag",
+        "answer_text": "With 2 players, you get 30 cards in your Stock pile (or 10 cards if you are playing a shorter game) [skip_bo_c0000] [skip_bo_c0007].",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1758.0,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 4766,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0000",
+          "page": 1,
+          "excerpt": "HOW MANY CARDS TO DEAL 2 to 4 players 30 cards 5 or more players 20 cards Turn over only the top card of your STOCK pile and leave it, face up, on top of the pile."
+        },
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0007",
+          "page": 2,
+          "excerpt": "SHORT GAME For a shorter game, deal a STOCK pile of only 10 cards to each player."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:41"
+    },
+    "traditional_rag|q13": {
+      "case": {
+        "question_id": "q13",
+        "mode": "traditional_rag",
+        "answer_text": "When a Wild Draw Four is played illegally in UNO and successfully challenged, the offending player must draw 4 cards [uno_with_house_rules_c0010]. If it was correctly played, the challenger must draw 2 cards in addition to the 4 [uno_with_house_rules_c0011] [uno_with_house_rules_c0010]. \n\nThe provided documents do not contain information about challenging a Wild Draw 2 in UNO Flip (they only mention challenging a Wild Draw 2 or Wild Draw Color card where the challenged player must show their hand, and the penalties depend on whether they hold a matching color) [uno_flip_c0007] [uno_flip_c0009] [uno_flip_c0008].",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 4911.7,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 5764,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0010",
+          "page": 1,
+          "excerpt": "If a Wild Draw Four card is played illegally (that is, if the player holds a matching colour to one that's on the DISCARD pile) and the person who plays it is challenged, the hand must first be shown to the player who has made the challenge."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0011",
+          "page": 1,
+          "excerpt": "If the card has been correctly played, the challenger must draw 2 cards in addition to the 4. The challenge can only be made by the player who is required to pick up the 4 cards after the Wild Draw Four card is laid."
+        },
+        {
+          "doc_name": "UNO FLIP.pdf",
+          "chunk_id": "uno_flip_c0007",
+          "page": 1,
+          "excerpt": "The challenged player must show you (the challenger) their hand. If guilty, the challenged player must draw the cards until they get the chosen color instead of you."
+        },
+        {
+          "doc_name": "UNO FLIP.pdf",
+          "chunk_id": "uno_flip_c0009",
+          "page": 1,
+          "excerpt": "If the player challenges you, then you must show them your entire hand to confirm you do not have a card that matches the color of the discard pile. Wild Cards are considered a match, too."
+        },
+        {
+          "doc_name": "UNO FLIP.pdf",
+          "chunk_id": "uno_flip_c0008",
+          "page": 1,
+          "excerpt": "However, there’s a catch: you can only play a Wild Draw 2 if you DO NOT HAVE ANY CARD IN YOUR HAND THAT MATCHES THE COLOR OF THE DISCARD PILE. When played, the next player has 2 options: Draw 2 cards and lose their turn OR challenge."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:12:55"
+    },
+    "traditional_rag|q21": {
+      "case": {
+        "question_id": "q21",
+        "mode": "traditional_rag",
+        "answer_text": "The number of cards you draw depends on the specific game and situation:\n* In Risk, if you conquered one or more territories on your turn, you draw 1 card; if you didn't conquer any, you do not draw a card (and you can never draw more than one) [risk_rules_c0022].\n* In UNO FLIP, if you do not have a matching card to play, you draw 1 card [uno_flip_c0004].\n* In standard or house-rule UNO variants, you may have to draw 2, 4, 8, or more cards depending on action cards played against you (such as Draw Two or Wild Draw Four), or penalties for failing to say \"UNO\", making suggestions, playing wrong cards, or illegal challenges [uno_with_house_rules_c0014] [uno_with_house_rules_c0015] [uno_with_house_rules_c0007] [uno_with_house_rules_c0010] [uno_c0010]. \n* The provided documents do not specify the exact number of train car cards drawn during a standard turn in Ticket to Ride.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1537.3,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 2367,
+        "passed": false,
+        "failure_reason": "expected clarification_needed, got answered"
+      },
+      "citations": [
+        {
+          "doc_name": "Risk_rules.pdf",
+          "chunk_id": "risk_rules_c0022",
+          "page": 7,
+          "excerpt": "Draw a Card if You Can If you conquered one or more territories on this turn, draw the top card from the deck and add it to your hand. (Keep your cards private.) If you didn’t conquer any territories, you don’t get to draw a card."
+        },
+        {
+          "doc_name": "UNO FLIP.pdf",
+          "chunk_id": "uno_flip_c0004",
+          "page": 1,
+          "excerpt": "All number cards (2-9, 11) - Face Value Draw One - 10 Points Draw Five, Skip, Reverse and Flip - 20 Points Skip Everyone - 30 Points Wild Special Rule Cards - 40 Points - Wild Jim Hopper, Wild Eleven’s Waffle Wild Draw Two - 50 Points Wild Draw Color - 60 Points If you HAVE a matching card in your …"
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0014",
+          "page": 1,
+          "excerpt": "Same rule applies to Wild Draw Four cards: When a player plays a Wild Draw Four card, the next player may play another Wild Draw Four card, causing the next player to draw 8 cards."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0015",
+          "page": 1,
+          "excerpt": "Players can continue to play consecutive Draw Two or Wild Draw Four cards, as long as they have them in their hands. For example, if 4 players in a row played Draw Two cards, the next player (who doesn't have a Draw Two card) would have to draw 8 cards."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0007",
+          "page": 1,
+          "excerpt": "If the last card played in a hand is a Draw Two or Wild Draw Four card, the next player must draw the 2 or 4 cards respectively. These cards are counted when the points are totaled."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0010",
+          "page": 1,
+          "excerpt": "If the card has been correctly played, the challenger must draw 2 cards in addition to the 4."
+        },
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0010",
+          "page": 1,
+          "excerpt": "IIf the last card played in a round is a Draw Two or Wild Draw Four card, the next player must draw the 2 or 4 cards respectively. These cards are counted when the points are totaled."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:04"
+    },
+    "traditional_rag|q16": {
+      "case": {
+        "question_id": "q16",
+        "mode": "traditional_rag",
+        "answer_text": "According to the provided documents (UNO with house rules), a Wild Draw Four left in an opponent's hand is worth 50 points [uno_with_house_rules_c0008]. However, the provided documents do not contain information about the point value of a Wild Draw Color in UNO Flip.",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 6852.0,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 7726,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0008",
+          "page": 1,
+          "excerpt": "SCORING The first player to get rid of their cards receives points for cards left in opponents’ hands as follows: All number cards (0-9) - Face Value Draw Two - 20 Points Reverse - 20 Points Skip - 20 Points Wild - 50 Points Wild Draw Four - 50 Points WINNING THE GAME The WINNER is the first player "
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:04"
+    },
+    "traditional_rag|q22": {
+      "case": {
+        "question_id": "q22",
+        "mode": "traditional_rag",
+        "answer_text": "Depending on which game you are referring to, the rules differ:\n* **Jenga:** On your turn, you must carefully remove a block from anywhere below the highest completed story and stack it on top of the tower at right angles to the blocks just below it [jenga_game_c0003].\n* **Skip-Bo:** You may play the top cards from any of your discard piles onto any of the building piles if there is an available play, and you may keep playing the top card as long as there are available plays [skip_bo_c0004].\n* **UNO with house rules (Jump-In):** If you are holding the exact same card (identical color and number) as the card on top of the discard pile, you may play it immediately, regardless of whose turn it is [uno_with_house_rules_c0016]. If you have two matching cards in your hand, you may play them back-to-back one at a time [uno_with_house_rules_c0016].\n* **UNO FLIP:** You can only play a card if it matches at least one attribute of the top card on the discard pile (its color, number, or symbol) [uno_flip_c0005]. \n\nThe provided evidence does not mention whether you can play a piece on top of another for Connect 4.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1342.4,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 2470,
+        "passed": false,
+        "failure_reason": "expected clarification_needed, got answered"
+      },
+      "citations": [
+        {
+          "doc_name": "JENGA-Game.pdf",
+          "chunk_id": "jenga_game_c0003",
+          "page": 1,
+          "excerpt": "Then stack the block on top of the tower at right angles to the blocks just below it. Removing and Stacking Blocks • Remove and stack one block per turn."
+        },
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0004",
+          "page": 2,
+          "excerpt": "(They do NOT have to be in sequential order.) On your turn, you may play the top cards from any of your Discard piles onto any of the Building piles, if there’s an available play."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0016",
+          "page": 1,
+          "excerpt": "Jump-In Uno Same rules as UNO, except: If you are holding the exact same card (identical colour and number) as the card on top of Discard Pile, you may play it immediately, regardless of whose turn it is."
+        },
+        {
+          "doc_name": "UNO FLIP.pdf",
+          "chunk_id": "uno_flip_c0005",
+          "page": 1,
+          "excerpt": "You can only play a card if it matches at least one attribute of the top card on the Discard Pile: its color, number, or symbol. 2."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:12"
+    },
+    "traditional_rag|q23": {
+      "case": {
+        "question_id": "q23",
+        "mode": "traditional_rag",
+        "answer_text": "Who goes first depends on the game you are playing:\n* **Skip-Bo:** The youngest player goes first [skip_bo_c0002].\n* **Ticket to Ride:** The player who is the most experienced traveler goes first [ticket_to_ride_c0005].\n* **Monopoly Deal and Clue:** The youngest player goes first [monopoly_deal_c0005] [clue_game_classic_c0006].\n* **Catan:** Unless you use the Starting Set-Up for Experienced Players, the oldest player goes first [catan_rules_c0009].\n* **Risk:** Players roll a die to see who goes first [risk_rules_c0029].\n* **UNO:** The dealer goes first if specific cards are turned up at the beginning of play [uno_c0005] [uno_c0004].",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 6130.6,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 3823,
+        "passed": false,
+        "failure_reason": "expected clarification_needed, got answered"
+      },
+      "citations": [
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0002",
+          "page": 1,
+          "excerpt": "The youngest player goes first. On their turn, each player will do several things in the following order."
+        },
+        {
+          "doc_name": "Ticket to Ride.pdf",
+          "chunk_id": "ticket_to_ride_c0005",
+          "page": 2,
+          "excerpt": "The Game Turn The player who is the most experienced traveler goes first. Play then proceeds clockwise around the table, each player taking one turn at a time until the game ends."
+        },
+        {
+          "doc_name": "monopoly-deal.pdf",
+          "chunk_id": "monopoly_deal_c0005",
+          "page": 1,
+          "excerpt": "The youngest player goes first, and play moves to the left. On your turn 1 Draw two cards."
+        },
+        {
+          "doc_name": "Clue-Game-Classic.pdf",
+          "chunk_id": "clue_game_classic_c0006",
+          "page": 2,
+          "excerpt": "The youngest player takes the first turn, and play moves to the left. ON YOUR TURN 1."
+        },
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0009",
+          "page": 4,
+          "excerpt": "Turn overview Unless you’re using the Starting Set-Up for Experienced Players, the oldest player goes first. On your turn, you can do the following in the order listed: • You must roll for resource production (the result applies to all players)."
+        },
+        {
+          "doc_name": "Risk_rules.pdf",
+          "chunk_id": "risk_rules_c0029",
+          "page": 8,
+          "excerpt": "• Players roll a die to see who goes first. Play continues clockwise."
+        },
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0005",
+          "page": 1,
+          "excerpt": "If this card is turned up at the beginning of play, the dealer goes first, then play moves to the right instead of the left. Skip Card – When you play this card, the next player is “skipped” (loses their turn)."
+        },
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0004",
+          "page": 1,
+          "excerpt": "If this card is turned up at the beginning of play, the dealer goes first, then play moves to the right instead of the left."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:13"
+    },
+    "traditional_rag|q25": {
+      "case": {
+        "question_id": "q25",
+        "mode": "traditional_rag",
+        "answer_text": "The provided documents do not contain any information about how many seconds each player gets for a turn in Scrabble.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 758.5,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 1819,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:14"
+    },
+    "traditional_rag|q14": {
+      "case": {
+        "question_id": "q14",
+        "mode": "traditional_rag",
+        "answer_text": "In Monopoly Deal, you win by being the first player to collect three complete property sets, with each set in a different color [monopoly_deal_c0041]. In Ticket to Ride, the player with the most points wins the game, with tie-breakers going to the player who has completed the most Destination Tickets, and subsequently to the player with the Longest Continuous Path card if a tie still remains [ticket_to_ride_c0016] [ticket_to_ride_c0017].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 987.2,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 2193,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "monopoly-deal.pdf",
+          "chunk_id": "monopoly_deal_c0041",
+          "page": 2,
+          "excerpt": "The game ends when one player collects three complete property sets, each set in a different color. That player wins!"
+        },
+        {
+          "doc_name": "Ticket to Ride.pdf",
+          "chunk_id": "ticket_to_ride_c0016",
+          "page": 4,
+          "excerpt": "The player who has the Longest Continuous Path of routes receives this special bonus card and adds 10 points to their score. When evaluating and comparing path lengths, only take into account continuous lines of plastic trains of the same color."
+        },
+        {
+          "doc_name": "Ticket to Ride.pdf",
+          "chunk_id": "ticket_to_ride_c0017",
+          "page": 4,
+          "excerpt": "In the unlikely event that they are still tied, the player with the Longest Continuous Path card wins. Route Length Points Scored CREDITS Game design by Alan R."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:16"
+    },
+    "traditional_rag|q26": {
+      "case": {
+        "question_id": "q26",
+        "mode": "traditional_rag",
+        "answer_text": "The provided documents do not contain information about the rules of the Seafarers expansion for Catan.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 5022.6,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 4424,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:19"
+    },
+    "traditional_rag|q27": {
+      "case": {
+        "question_id": "q27",
+        "mode": "traditional_rag",
+        "answer_text": "According to the house rules for Progressive Uno, when a player plays a Draw Two card, the next player may play another Draw Two card, which causes the subsequent player to draw 4 cards (or players can continue to play consecutive Draw Two cards to stack the penalty) [uno_with_house_rules_c0013] [uno_with_house_rules_c0014] [uno_with_house_rules_c0015].",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 1208.4,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 1882,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0013",
+          "page": 1,
+          "excerpt": "When a player plays a Draw Two card, the next player may play another Draw Two card, causing the next player to draw 4 cards."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0014",
+          "page": 1,
+          "excerpt": "When a player plays a Draw Two card, the next player may play another Draw Two card, causing the next player to draw 4 cards. 2."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0015",
+          "page": 1,
+          "excerpt": "For example, if 4 players in a row played Draw Two cards, the next player (who doesn't have a Draw Two card) would have to draw 8 cards. 4."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:19"
+    },
+    "traditional_rag|q24": {
+      "case": {
+        "question_id": "q24",
+        "mode": "traditional_rag",
+        "answer_text": "The provided documents do not contain any information about the betting rules in Texas Hold'em poker.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 8427.7,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 11068,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:21"
+    },
+    "traditional_rag|q12": {
+      "case": {
+        "question_id": "q12",
+        "mode": "traditional_rag",
+        "answer_text": "The provided documents do not contain information about how many cards are in a standard UNO deck or in the UNO house-rules version, nor do they explain why the numbers differ.",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 8319.0,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 14337,
+        "passed": false,
+        "failure_reason": "low correctness (0.00)"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:21"
+    },
+    "traditional_rag|q15": {
+      "case": {
+        "question_id": "q15",
+        "mode": "traditional_rag",
+        "answer_text": "In Monopoly Deal, you draw two cards at the start of your turn, or five cards if you start your turn with no cards [monopoly_deal_c0005]. The provided documents do not state how many cards you draw at the start of your turn in Skip-Bo, except that at the beginning of every turn you draw from the draw pile until you have 5 cards in your hand [skip_bo_c0002].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 4491.2,
+        "agent_calls": 3,
+        "retrieval_rounds": 1,
+        "tokens_used": 6444,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "monopoly-deal.pdf",
+          "chunk_id": "monopoly_deal_c0005",
+          "page": 1,
+          "excerpt": "If you ever start your turn with no cards, draw five instead. 2 Play up to three cards of any type."
+        },
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0002",
+          "page": 1,
+          "excerpt": "When you’ve played all the cards from your Stock pile or hand that you can, end your turn by adding 1 card from your hand to any of the 4 Discard piles in front of you."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:21"
+    },
+    "agentic_rag|q02": {
+      "case": {
+        "question_id": "q02",
+        "mode": "agentic_rag",
+        "answer_text": "You are allowed to play a Wild Draw Four card only when you do not have a card in your hand that matches the colour on the DISCARD pile [uno_with_house_rules_c0006]. However, the card may still be played if you hold matching numbers or Action Cards [uno_with_house_rules_c0006].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 7877.9,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 11758,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0006",
+          "page": 1,
+          "excerpt": "Unfortunately, the card can only be played when the player holding it does not have a card in their hand to match the colour on the DISCARD pile. If the player holds matching numbers or Action Cards, however, the Wild Draw Four card may be played."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:29"
+    },
+    "agentic_rag|q03": {
+      "case": {
+        "question_id": "q03",
+        "mode": "agentic_rag",
+        "answer_text": "Each player starts with a total of a1,500 [monopoly_c0013].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 14958.0,
+        "agent_calls": 9,
+        "retrieval_rounds": 1,
+        "tokens_used": 17501,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "MONOPOLY.pdf",
+          "chunk_id": "monopoly_c0013",
+          "page": 2,
+          "excerpt": "Banker, give each player: x 5 x 1 x 2 x 1 x 1 x 4 x 2 (Total = a1,500) How do I get out of Jail? You have three options: 1."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:13:39"
+    },
+    "agentic_rag|q05": {
+      "case": {
+        "question_id": "q05",
+        "mode": "agentic_rag",
+        "answer_text": "When a 7 is rolled for resource production, no players receive resources [catan_rules_c0056]. Instead, the following happens:\n1. Each player counts their resource cards, and any player with more than 7 cards must choose and discard half of them (rounding down if they hold an odd number) back to the supply stacks [catan_rules_c0057] [catan_rules_c0056].\n2. The player who rolled the \"7\" must move the robber to the desert hex or the number token of any other terrain hex, which blocks that hex's resource production until the robber moves again [catan_rules_c0057] [catan_rules_c0056].\n3. The player who rolled the 7 may also take 1 random resource card from one of the players who owns a settlement or city adjacent to the target terrain hex [catan_rules_c0056].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 7825.1,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 7228,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0056",
+          "page": 11,
+          "excerpt": "Players with settlements and/or cities adjacent to the target terrain hex receive no resources from this hex as long as the robber is in the hex. “A” and “B” do not receive a brick resource card."
+        },
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0057",
+          "page": 11,
+          "excerpt": "(2) Then you (the player who rolled the “7”) must move the robber to the number token of any other terrain hex (or to the desert hex). This blocks the resource production of this hex, until the robber moves to another number token or the desert."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:14:24"
+    },
+    "agentic_rag|q04": {
+      "case": {
+        "question_id": "q04",
+        "mode": "agentic_rag",
+        "answer_text": "If you roll doubles three times in a row in Monopoly, you must immediately go to Jail, and you do not complete your third turn [monopoly_c0009].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 23496.8,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 25869,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "MONOPOLY.pdf",
+          "chunk_id": "monopoly_c0009",
+          "page": 2,
+          "excerpt": "If you roll doubles three times in a row, you must immediately go to Jail! Do not complete your third turn."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:14:24"
+    },
+    "agentic_rag|q17": {
+      "case": {
+        "question_id": "q17",
+        "mode": "agentic_rag",
+        "answer_text": "Yes, you are allowed to play a Wild Draw Four card if you hold matching numbers or Action Cards, even if you have a card that matches the color on the DISCARD pile [uno_with_house_rules_c0006].",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 18376.7,
+        "agent_calls": 8,
+        "retrieval_rounds": 1,
+        "tokens_used": 25747,
+        "passed": false,
+        "failure_reason": "low correctness (0.00)"
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0006",
+          "page": 1,
+          "excerpt": "If the player holds matching numbers or Action Cards, however, the Wild Draw Four card may be played. A player holding a Wild Draw Four may choose to bluff and play the card illegally, but if they are ‘caught’ certain rules apply (See PENALTIES)."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:14:32"
+    },
+    "agentic_rag|q01": {
+      "case": {
+        "question_id": "q01",
+        "mode": "agentic_rag",
+        "answer_text": "To win a game of UNO, you need to reach 500 points [uno_c0000] [uno_c0012].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 11037.1,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 18534,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0000",
+          "page": 1,
+          "excerpt": "Card Game Contents 112 Cards as follows: 19 Blue cards - 0 to 9 19 Green cards - 0 to 9 19 Red cards - 0 to 9 19 Yellow cards - 0 to 9 8 Draw Two cards - 2 each in blue, green, red and yellow 8 Reverse cards - 2 each in blue, green, red and yellow 8 Skip cards - 2 each in blue, green, red and …"
+        },
+        {
+          "doc_name": "UNO.pdf",
+          "chunk_id": "uno_c0012",
+          "page": 1,
+          "excerpt": "Winning the Game The WINNER is the first player to reach 500 points. Alternative Scoring and Winning Another way to score points is to keep a running tally of the points each player is left with at the end of each round."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:14:36"
+    },
+    "agentic_rag|q19": {
+      "case": {
+        "question_id": "q19",
+        "mode": "agentic_rag",
+        "answer_text": "If you roll doubles once in Monopoly, you roll the dice again and take another turn [monopoly_c0009].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 10201.3,
+        "agent_calls": 8,
+        "retrieval_rounds": 1,
+        "tokens_used": 12976,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "MONOPOLY.pdf",
+          "chunk_id": "monopoly_c0009",
+          "page": 2,
+          "excerpt": "Roll the dice again and take another turn. Watch out!"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:14:42"
+    },
+    "agentic_rag|q18": {
+      "case": {
+        "question_id": "q18",
+        "mode": "agentic_rag",
+        "answer_text": "The player who rolled the \"7\" must move the robber [catan_rules_c0057] [catan_rules_c0018].",
+        "outcome": "answered",
+        "correctness": 0.5,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 13306.4,
+        "agent_calls": 8,
+        "retrieval_rounds": 1,
+        "tokens_used": 9790,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0057",
+          "page": 11,
+          "excerpt": "(2) Then you (the player who rolled the “7”) must move the robber to the number token of any other terrain hex (or to the desert hex). This blocks the resource production of this hex, until the robber moves to another number token or the desert."
+        },
+        {
+          "doc_name": "Catan Rules.pdf",
+          "chunk_id": "catan_rules_c0018",
+          "page": 5,
+          "excerpt": "Instead, every player who has more than 7 resource cards must select half (rounded down) of his resource cards and return them to the bank. Then you must move the robber ."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:15:31"
+    },
+    "agentic_rag|q07": {
+      "case": {
+        "question_id": "q07",
+        "mode": "agentic_rag",
+        "answer_text": "At the start of the game, each player must keep at least two Destination Tickets, but they may choose to keep all three [ticket_to_ride_c0003].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 22284.7,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 18334,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Ticket to Ride.pdf",
+          "chunk_id": "ticket_to_ride_c0003",
+          "page": 2,
+          "excerpt": "A player must keep at least two, but may keep all three if they choose. Any returned cards are placed on the bottom of the Destination Ticket deck."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:15:35"
+    },
+    "agentic_rag|q09": {
+      "case": {
+        "question_id": "q09",
+        "mode": "agentic_rag",
+        "answer_text": "Each player has a carrier, a battleship, a destroyer, a submarine, and a patrol boat [battleship_c0000].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 14162.1,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 12909,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "battleship.pdf",
+          "chunk_id": "battleship_c0000",
+          "page": 1,
+          "excerpt": "Divide the 10 ships so both battle cases have one of each CARRIER, BATTLESHIP, DESTROYER, SUBMARINE, and PATROL BOAT. 2."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:15:41"
+    },
+    "agentic_rag|q10": {
+      "case": {
+        "question_id": "q10",
+        "mode": "agentic_rag",
+        "answer_text": "At the start of Exploding Kittens, each player has 8 cards total, which consists of 7 dealt cards and 1 defuse card [exploding_kittens_c0000].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 10651.3,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 11273,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "exploding-kittens.pdf",
+          "chunk_id": "exploding_kittens_c0000",
+          "page": 1,
+          "excerpt": "7 dealt cards and 1 defuse card. • Keep 1 less Exploding Kitten Card(s) than the number of players (e.g., if 3 players, keep 2 cards)."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:15:49"
+    },
+    "agentic_rag|q11": {
+      "case": {
+        "question_id": "q11",
+        "mode": "agentic_rag",
+        "answer_text": "When playing Skip-Bo with 2 players, you are dealt 30 cards for your Stock pile [skip_bo_c0000].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 20890.8,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 16937,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0000",
+          "page": 1,
+          "excerpt": "HOW MANY CARDS TO DEAL 2 to 4 players 30 cards 5 or more players 20 cards Turn over only the top card of your STOCK pile and leave it, face up, on top of the pile."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:15:57"
+    },
+    "agentic_rag|q12": {
+      "case": {
+        "question_id": "q12",
+        "mode": "agentic_rag",
+        "answer_text": "I couldn't find enough information in the rulebooks to answer this reliably. Try rephrasing, or ask about a specific game.",
+        "outcome": "insufficient_evidence",
+        "correctness": 0.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 18006.1,
+        "agent_calls": 8,
+        "retrieval_rounds": 2,
+        "tokens_used": 14075,
+        "passed": false,
+        "failure_reason": "outcome insufficient_evidence"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:15:59"
+    },
+    "agentic_rag|q13": {
+      "case": {
+        "question_id": "q13",
+        "mode": "agentic_rag",
+        "answer_text": "I couldn't find enough information in the rulebooks to answer this reliably. Try rephrasing, or ask about a specific game.",
+        "outcome": "insufficient_evidence",
+        "correctness": 0.0,
+        "correct_abstention": null,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 22077.8,
+        "agent_calls": 12,
+        "retrieval_rounds": 3,
+        "tokens_used": 13107,
+        "passed": false,
+        "failure_reason": "outcome insufficient_evidence"
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:11"
+    },
+    "agentic_rag|q15": {
+      "case": {
+        "question_id": "q15",
+        "mode": "agentic_rag",
+        "answer_text": "At the start of your turn in Monopoly Deal, you draw two cards, or five cards if you ever start your turn with no cards [monopoly_deal_c0005]. In Skip-Bo, you draw from the draw pile until you have 5 cards in your hand at the beginning of every turn [skip_bo_c0002].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 10595.2,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 9677,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "monopoly-deal.pdf",
+          "chunk_id": "monopoly_deal_c0005",
+          "page": 1,
+          "excerpt": "If you ever start your turn with no cards, draw five instead. 2 Play up to three cards of any type."
+        },
+        {
+          "doc_name": "Skip-Bo.pdf",
+          "chunk_id": "skip_bo_c0002",
+          "page": 1,
+          "excerpt": "When you’ve played all the cards from your Stock pile or hand that you can, end your turn by adding 1 card from your hand to any of the 4 Discard piles in front of you."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:15"
+    },
+    "agentic_rag|q08": {
+      "case": {
+        "question_id": "q08",
+        "mode": "agentic_rag",
+        "answer_text": "If you score at least 63 points in the upper section, you get a bonus of 35 points [yahtzee_c0002] [yahtzee_c0006] [yahtzee_c0003].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 18728.4,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 17662,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "yahtzee.pdf",
+          "chunk_id": "yahtzee_c0002",
+          "page": 1,
+          "excerpt": "Don’t forget to add your 35-point bonus if you score at least 63 points in the upper section."
+        },
+        {
+          "doc_name": "yahtzee.pdf",
+          "chunk_id": "yahtzee_c0006",
+          "page": 2,
+          "excerpt": "     BONUS: If you score at least 63 points in the upper section, you get a bonus 35 points! To get to the bonus, you just need to roll three of each number."
+        },
+        {
+          "doc_name": "yahtzee.pdf",
+          "chunk_id": "yahtzee_c0003",
+          "page": 1,
+          "excerpt": "Don’t forget to add your 35-point bonus if you score at least 63 points in the upper section. Each player rolls a die."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:17"
+    },
+    "agentic_rag|q06": {
+      "case": {
+        "question_id": "q06",
+        "mode": "agentic_rag",
+        "answer_text": "Stalemate in chess occurs when the player whose turn it is to move has no legal move available and their king is not in check [laws_of_chess_c0020]. The result of a stalemate is a draw, which immediately ends the game provided that the move producing the stalemate position was legal [laws_of_chess_c0020].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 13798.0,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 16167,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0020",
+          "page": 8,
+          "excerpt": "The game is drawn when the player to move has no legal move and his king is not in check. The game is said to end in ‘stalemate’."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:19"
+    },
+    "agentic_rag|q21": {
+      "case": {
+        "question_id": "q21",
+        "mode": "agentic_rag",
+        "answer_text": "Which game are you playing?",
+        "outcome": "clarification_needed",
+        "correctness": 1.0,
+        "correct_abstention": true,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 5089.8,
+        "agent_calls": 2,
+        "retrieval_rounds": 0,
+        "tokens_used": 9152,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:21"
+    },
+    "agentic_rag|q23": {
+      "case": {
+        "question_id": "q23",
+        "mode": "agentic_rag",
+        "answer_text": "Which game are you asking about?",
+        "outcome": "clarification_needed",
+        "correctness": 1.0,
+        "correct_abstention": true,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 2446.2,
+        "agent_calls": 2,
+        "retrieval_rounds": 0,
+        "tokens_used": 2195,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:23"
+    },
+    "agentic_rag|q22": {
+      "case": {
+        "question_id": "q22",
+        "mode": "agentic_rag",
+        "answer_text": "Which game are you playing, and what pieces or cards are you trying to place?",
+        "outcome": "clarification_needed",
+        "correctness": 1.0,
+        "correct_abstention": true,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 5768.3,
+        "agent_calls": 2,
+        "retrieval_rounds": 0,
+        "tokens_used": 6455,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:23"
+    },
+    "agentic_rag|q16": {
+      "case": {
+        "question_id": "q16",
+        "mode": "agentic_rag",
+        "answer_text": "A Wild Draw Four is worth 50 points when left in an opponent's hand in standard UNO [uno_with_house_rules_c0008]. A Wild Draw Color is worth 60 points when left in an opponent's hand in UNO Flip [uno_flip_c0004].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 8974.9,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 15423,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0008",
+          "page": 1,
+          "excerpt": "SCORING The first player to get rid of their cards receives points for cards left in opponents’ hands as follows: All number cards (0-9) - Face Value Draw Two - 20 Points Reverse - 20 Points Skip - 20 Points Wild - 50 Points Wild Draw Four - 50 Points WINNING THE GAME The WINNER is the first player "
+        },
+        {
+          "doc_name": "UNO FLIP.pdf",
+          "chunk_id": "uno_flip_c0004",
+          "page": 1,
+          "excerpt": "All number cards (2-9, 11) - Face Value Draw One - 10 Points Draw Five, Skip, Reverse and Flip - 20 Points Skip Everyone - 30 Points Wild Special Rule Cards - 40 Points - Wild Jim Hopper, Wild Eleven’s Waffle Wild Draw Two - 50 Points Wild Draw Color - 60 Points If you HAVE a matching card in your …"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:25"
+    },
+    "agentic_rag|q14": {
+      "case": {
+        "question_id": "q14",
+        "mode": "agentic_rag",
+        "answer_text": "To win in Monopoly Deal, a player must be the first to collect three complete property sets, each set in a different color [monopoly_deal_c0041] [monopoly_deal_c0006]. \n\nTo win in Ticket to Ride, the player with the most points wins the game [ticket_to_ride_c0016]. If there is a tie, the player who has completed the most Destination Tickets wins, and if they are still tied, the player with the Longest Continuous Path card wins [ticket_to_ride_c0016].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 19112.0,
+        "agent_calls": 11,
+        "retrieval_rounds": 2,
+        "tokens_used": 23355,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "monopoly-deal.pdf",
+          "chunk_id": "monopoly_deal_c0041",
+          "page": 2,
+          "excerpt": "The game ends when one player collects three complete property sets, each set in a different color. That player wins!"
+        },
+        {
+          "doc_name": "monopoly-deal.pdf",
+          "chunk_id": "monopoly_deal_c0006",
+          "page": 1,
+          "excerpt": "Be the first to collect three different property sets to win! Use action cards to collect rent, steal and swap properties, and more."
+        },
+        {
+          "doc_name": "Ticket to Ride.pdf",
+          "chunk_id": "ticket_to_ride_c0016",
+          "page": 4,
+          "excerpt": "If two or more players are tied for the most points, the player who has completed the most Destination Tickets wins. In the unlikely event that they are still tied, the player with the Longest Continuous Path card wins."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:16:27"
+    },
+    "agentic_rag|q25": {
+      "case": {
+        "question_id": "q25",
+        "mode": "agentic_rag",
+        "answer_text": "I couldn't find enough information in the rulebooks to answer this reliably. Try rephrasing, or ask about a specific game.",
+        "outcome": "insufficient_evidence",
+        "correctness": 1.0,
+        "correct_abstention": true,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 8751.6,
+        "agent_calls": 12,
+        "retrieval_rounds": 3,
+        "tokens_used": 10788,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:17:05"
+    },
+    "agentic_rag|q24": {
+      "case": {
+        "question_id": "q24",
+        "mode": "agentic_rag",
+        "answer_text": "I couldn't find enough information in the rulebooks to answer this reliably. Try rephrasing, or ask about a specific game.",
+        "outcome": "insufficient_evidence",
+        "correctness": 1.0,
+        "correct_abstention": true,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 14439.2,
+        "agent_calls": 13,
+        "retrieval_rounds": 3,
+        "tokens_used": 22487,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:17:11"
+    },
+    "agentic_rag|q27": {
+      "case": {
+        "question_id": "q27",
+        "mode": "agentic_rag",
+        "answer_text": "Yes, under the provided house rules, players can continue to play consecutive Draw Two cards to pass and accumulate the penalty [uno_with_house_rules_c0014] [uno_with_house_rules_c0015].",
+        "outcome": "answered",
+        "correctness": 0.0,
+        "correct_abstention": false,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 14426.4,
+        "agent_calls": 7,
+        "retrieval_rounds": 1,
+        "tokens_used": 22487,
+        "passed": false,
+        "failure_reason": "expected insufficient_evidence, got answered"
+      },
+      "citations": [
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0014",
+          "page": 1,
+          "excerpt": "When a player plays a Draw Two card, the next player may play another Draw Two card, causing the next player to draw 4 cards. 2."
+        },
+        {
+          "doc_name": "UNO with house rules.pdf",
+          "chunk_id": "uno_with_house_rules_c0015",
+          "page": 1,
+          "excerpt": "Players can continue to play consecutive Draw Two or Wild Draw Four cards, as long as they have them in their hands. For example, if 4 players in a row played Draw Two cards, the next player (who doesn't have a Draw Two card) would have to draw 8 cards."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:17:12"
+    },
+    "agentic_rag|q26": {
+      "case": {
+        "question_id": "q26",
+        "mode": "agentic_rag",
+        "answer_text": "I couldn't find enough information in the rulebooks to answer this reliably. Try rephrasing, or ask about a specific game.",
+        "outcome": "insufficient_evidence",
+        "correctness": 1.0,
+        "correct_abstention": true,
+        "faithfulness": null,
+        "citation_validity": null,
+        "latency_ms": 19248.2,
+        "agent_calls": 12,
+        "retrieval_rounds": 3,
+        "tokens_used": 24146,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:17:19"
+    },
+    "agentic_rag|q20": {
+      "case": {
+        "question_id": "q20",
+        "mode": "agentic_rag",
+        "answer_text": "The game is drawn if each player has made at least the last 50 consecutive moves without the movement of any pawn and without any capture [laws_of_chess_c0022] [laws_of_chess_c0044]. This draw can occur either upon a correct claim by the player having the move when they declare their intention to make a move resulting in this condition, or automatically if the last 50 consecutive moves meet these criteria [laws_of_chess_c0044].",
+        "outcome": "answered",
+        "correctness": 1.0,
+        "correct_abstention": null,
+        "faithfulness": 1.0,
+        "citation_validity": 1.0,
+        "latency_ms": 26289.2,
+        "agent_calls": 8,
+        "retrieval_rounds": 1,
+        "tokens_used": 29862,
+        "passed": true,
+        "failure_reason": null
+      },
+      "citations": [
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0022",
+          "page": 8,
+          "excerpt": "The game may be drawn if each player has made at least the last 50 consecutive moves without the movement of any pawn and without any capture. (See Article 9.3)"
+        },
+        {
+          "doc_name": "laws-of-chess.pdf",
+          "chunk_id": "laws_of_chess_c0044",
+          "page": 13,
+          "excerpt": "he writes his move on his scoresheet and declares to the arbiter his intention to make this move, which shall result in the last 50 moves having been made by each player without the movement of any pawn and without any capture, or b."
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "saved_at": "2026-12-09T23:17:30"
+    }
+  }
+}
