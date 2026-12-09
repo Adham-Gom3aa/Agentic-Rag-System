@@ -84,55 +84,136 @@ def pass_rates(report: EvalReport) -> dict[str, float]:
 # Screen
 # ---------------------------------------------------------------------------
 
-def _run(backend, modes: list[EvalMode]) -> Optional[EvalReport]:
-    try:
-        from eval.backend_eval import evaluate
-        return evaluate(backend, modes)
-    except Exception as exc:  # noqa: BLE001 - show the problem, do not crash the app
-        st.error(f"The evaluation failed: {type(exc).__name__}: {exc}")
-        return None
+def _status_rows(be, questions, modes) -> list[dict]:
+    """One row per question, one column per mode: not run / passed / failed."""
+    rows = []
+    for q in questions:
+        row = {"Question": q.id, "Type": str(getattr(q.type, "value", q.type))}
+        for mode in modes:
+            case = be.JOB.store.get_case(mode, q.id)
+            row[MODE_LABELS[mode]] = "not run" if case is None else ("passed" if case.passed else "failed")
+        rows.append(row)
+    return rows
+
+
+def _live_panel(be, questions, modes) -> None:
+    """Progress + status table. Refreshes itself every 2 s while a run is going."""
+    job = be.JOB
+    if job.running:
+        st.session_state["eval_was_running"] = True
+        st.progress(min(job.done / job.total, 1.0) if job.total else 0.0,
+                    text=f"{job.done} of {job.total} answers done")
+        for line in job.active_lines():
+            st.caption(f"Running: {line}")
+    elif st.session_state.pop("eval_was_running", False):
+        st.rerun()                      # the run just finished: refresh the whole screen once
+    for message in job.errors:
+        st.warning(message)
+    st.dataframe(_status_rows(be, questions, modes), hide_index=True)
+
+
+def _start(be, backend, questions, modes, batch_size, only_missing) -> None:
+    work = be.plan_work(questions, modes, only_missing)
+    if not work:
+        st.info("Nothing to run: every selected question already has a saved answer.")
+        return
+    be.JOB.start(backend, work, batch_size)
+    st.rerun()
+
+
+def _answers_view(be, backend, questions, modes, batch_size) -> None:
+    section("Answers")
+    by_id = {q.id: q for q in questions}
+    picked = st.selectbox("Question", list(by_id), key="eval_pick",
+                          format_func=lambda i: f"{i} - {by_id[i].question[:70]}")
+    q = by_id[picked]
+    st.markdown(f"**Question:** {q.question}")
+    if q.reference_answer:
+        st.markdown(f"**Reference answer:** {q.reference_answer}")
+    st.caption("A follow-up question is asked again together with the questions it follows "
+               "(for context). Only its own saved answer is replaced.")
+    for mode, column in zip(modes, st.columns(len(modes))):
+        with column:
+            st.markdown(f"**{MODE_LABELS[mode]}**")
+            case = be.JOB.store.get_case(mode, q.id)
+            if case is None:
+                st.caption("Not run yet.")
+            else:
+                st.markdown(f"{'Passed' if case.passed else 'Failed'} · {case.outcome.value} · "
+                            f"{case.latency_ms / 1000:.1f}s")
+                st.write(case.answer_text)
+                for c in be.JOB.store.citations(mode, q.id):
+                    page = f", p.{c['page']}" if c.get("page") is not None else ""
+                    st.caption(f"{c['doc_name']}{page} [{c['chunk_id']}]")
+                if case.failure_reason:
+                    st.caption(f"Why failed: {case.failure_reason}")
+            if st.button("Run this one again", key=f"rerun_{mode.value}_{q.id}",
+                         disabled=be.JOB.running):
+                be.JOB.start(backend, [(mode, be.chain_for(questions, q.id), {q.id})], 1)
+                st.rerun()
 
 
 def render(backend) -> None:
     st.markdown("### Evaluation")
     st.caption("Same questions, three systems: direct LLM, traditional RAG and agentic RAG. "
-               "Retrieval metrics are N/A for the direct LLM because it does not search.")
+               "Retrieval metrics are N/A for the direct LLM because it does not search. "
+               "Answers are saved as soon as they finish.")
 
     try:
-        from eval.backend_eval import load_test_questions
-        questions = load_test_questions()
-        st.markdown(f"**{len(questions)}** test questions loaded.")
+        from eval import batch_eval as be
+        questions = be.ev.load_test_questions()
     except Exception as exc:  # noqa: BLE001
-        st.error(f"Could not load the test questions: {exc}")
+        st.error(f"Could not load the evaluation: {type(exc).__name__}: {exc}")
         return
+    st.markdown(f"**{len(questions)}** test questions loaded.")
+    job = be.JOB
 
     chosen = st.multiselect("Modes to run", list(EvalMode), default=list(EvalMode),
                             format_func=lambda m: MODE_LABELS[m], key="eval_modes")
-    st.warning("Running the evaluation calls the LLM many times and can take several minutes. "
-               "Free API keys may hit rate limits.", icon=":material/warning:")
+    batch_size = st.number_input("Questions at the same time", min_value=1, max_value=8,
+                                 value=3, step=1, key="eval_batch")
+    st.caption("Latency and token numbers are less exact when questions run at the same time. "
+               "Set this to 1 when you collect the final numbers for the report.")
 
-    if st.button("Run evaluation", type="primary", disabled=not chosen):
-        with st.spinner("Running the evaluation..."):
-            report = _run(backend, chosen)
-        if report is not None:
-            st.session_state["eval_report"] = report
+    run_col, all_col, stop_col, clear_col = st.columns(4)
+    with run_col:
+        if st.button("Run remaining", type="primary", disabled=job.running or not chosen):
+            _start(be, backend, questions, chosen, batch_size, only_missing=True)
+    with all_col:
+        if st.button("Run all again", disabled=job.running or not chosen):
+            _start(be, backend, questions, chosen, batch_size, only_missing=False)
+    with stop_col:
+        if st.button("Stop", disabled=not job.running):
+            job.stop.set()
+            st.caption("Stopping after the current questions finish...")
+    with clear_col:
+        if st.button("Clear saved results", disabled=job.running):
+            job.store.clear()
+            st.rerun()
 
-    report: Optional[EvalReport] = st.session_state.get("eval_report")
-    if report is None:
-        st.info("Press **Run evaluation** to compare the modes.", icon=":material/info:")
+    if not chosen:
+        st.info("Choose at least one mode.", icon=":material/info:")
         return
 
-    section("Summary")
-    st.dataframe(summary_rows(report), use_container_width=True, hide_index=True)
-    st.bar_chart(pass_rates(report))
-    st.caption(f"Model: {report.model_name}. Pass rate per mode shown above.")
+    section("Progress")
+    panel = st.fragment(run_every=2 if job.running else None)(_live_panel)
+    panel(be, questions, chosen)
 
-    section("Failed cases")
-    failed = case_rows(report, only_failed=True)
-    if failed:
-        st.dataframe(failed, use_container_width=True, hide_index=True)
-    else:
-        st.success("No failed cases.", icon=":material/check_circle:")
+    from core.llm import get_llm
+    report = be.build_report(questions, chosen, job.store, getattr(get_llm(), "model", ""))
+    if report.summaries:
+        section("Summary")
+        st.dataframe(summary_rows(report), hide_index=True)
+        st.bar_chart(pass_rates(report))
+        st.caption(f"Model: {report.model_name}. Pass rate per mode shown above.")
+        if st.button("Save report file"):
+            st.success(f"Saved {be.save_report(report).name} in eval/results/")
 
-    with st.expander("All results"):
-        st.dataframe(case_rows(report), use_container_width=True, hide_index=True)
+        section("Failed cases")
+        failed = case_rows(report, only_failed=True)
+        if failed:
+            st.dataframe(failed, hide_index=True)
+        else:
+            st.success("No failed cases.", icon=":material/check_circle:")
+
+    _answers_view(be, backend, questions, chosen, batch_size)

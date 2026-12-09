@@ -25,6 +25,7 @@ Flow (matches the project brief):
 
 from __future__ import annotations
 
+import threading
 import time
 from typing import Optional
 
@@ -36,6 +37,17 @@ from core.state import apply_result, limits_reached, new_state, record_event
 INSUFFICIENT_MSG = ("I couldn't find enough information in the rulebooks to answer this "
                     "reliably. Try rephrasing, or ask about a specific game.")
 FAILED_MSG = "Something went wrong while answering. Please try again."
+
+STEP_LABELS = {
+    "router": "Understanding the question...",
+    "planner": "Planning the search...",
+    "rewriter": "Rewriting the search query...",
+    "retriever": "Searching the rulebooks...",
+    "reranker": "Ranking the passages...",
+    "grader": "Checking if the evidence is enough...",
+    "generator": "Writing the answer...",
+    "verifier": "Verifying the answer against the sources...",
+}
 
 
 class _Stop(Exception):
@@ -50,13 +62,24 @@ class _Stop(Exception):
 class Supervisor:
     def __init__(self, agents: dict[AgentName, BaseAgent]):
         self.agents = agents
+        self._local = threading.local()      # progress callback of the current run
+
+    def _notify(self, text: str) -> None:
+        callback = getattr(self._local, "on_progress", None)
+        if callback:
+            try:
+                callback(text)
+            except Exception:  # noqa: BLE001 - a display problem must never stop an answer
+                pass
 
     # ------------------------------------------------------------------
     # Public
     # ------------------------------------------------------------------
     def run(self, question: str, session_id: Optional[str] = None,
             history: Optional[list[Message]] = None,
-            settings: Optional[RetrievalSettings] = None) -> ChatResponse:
+            settings: Optional[RetrievalSettings] = None,
+            on_progress=None) -> ChatResponse:
+        self._local.on_progress = on_progress
         start = time.perf_counter()
         state = new_state(session_id or new_id("s_"), question, history, settings)
 
@@ -65,7 +88,9 @@ class Supervisor:
             return self._response(state, start)
 
         try:
-            route = self._step(state, AgentName.ROUTER).route
+            self._run_together(state, required=[AgentName.ROUTER],
+                               optional=[AgentName.PLANNER])
+            route = state.route
             if route.route == Route.CLARIFY:
                 raise _Stop(RunOutcome.CLARIFICATION_NEEDED,
                             route.clarification_question or "Could you clarify your question?")
@@ -82,7 +107,8 @@ class Supervisor:
     # Paths
     # ------------------------------------------------------------------
     def _knowledge_path(self, state: SharedState) -> None:
-        self._step(state, AgentName.PLANNER)
+        if state.plan is None:                     # did not run (or failed) next to the Router
+            self._step(state, AgentName.PLANNER)
         while True:
             self._retrieve_and_grade(state)
             if self._answer_and_verify(state, allow_retrieval=True):
@@ -91,6 +117,7 @@ class Supervisor:
 
     def _retrieve_and_grade(self, state: SharedState) -> None:
         """Search until the Grader says the evidence is sufficient (or limits hit)."""
+        seen_ids: set = set()
         while True:
             if state.retrieval_round >= state.settings.max_retrieval_rounds:
                 raise _Stop(RunOutcome.INSUFFICIENT_EVIDENCE, INSUFFICIENT_MSG)
@@ -98,6 +125,14 @@ class Supervisor:
             self._prepare_queries(state)
             self._step(state, AgentName.RETRIEVER)
             self._step(state, AgentName.RERANKER)
+
+            # Nothing new found by this round: the Grader would reject the same
+            # passages again, so stop now instead of paying for another call.
+            round_ids = {sc.chunk.chunk_id for sc in (state.evidence or [])}
+            if round_ids and round_ids <= seen_ids:
+                raise _Stop(RunOutcome.INSUFFICIENT_EVIDENCE, INSUFFICIENT_MSG)
+            seen_ids |= round_ids
+
             grade = self._step(state, AgentName.GRADER).grade
             if grade.sufficient and grade.accepted_chunk_ids:
                 return
@@ -134,7 +169,41 @@ class Supervisor:
             if state.revision_count > state.settings.max_revisions:
                 raise _Stop(RunOutcome.INSUFFICIENT_EVIDENCE if allow_retrieval else RunOutcome.FAILED,
                             INSUFFICIENT_MSG if allow_retrieval else FAILED_MSG)
+                
+    def _run_together(self, state: SharedState, required: list, optional: list = ()) -> None:
+        """Run independent agents at the same time, then apply their results in order.
+        A failed 'optional' agent is only recorded, it does not stop the run."""
+        from concurrent.futures import ThreadPoolExecutor
 
+        reason = limits_reached(state)
+        if reason and state.agent_calls >= state.settings.max_agent_calls:
+            raise _Stop(RunOutcome.FAILED, f"{FAILED_MSG} ({reason})")
+
+        names = list(required) + list(optional)
+        agents = {}
+        for name in names:
+            agent = self.agents.get(name)
+            if agent is None:
+                if name in required:
+                    raise _Stop(RunOutcome.FAILED,
+                                f"{FAILED_MSG} (agent '{name.value}' is not available)")
+                continue
+            agents[name] = agent
+
+        self._notify("Understanding and planning the question...")
+        with ThreadPoolExecutor(max_workers=max(1, len(agents))) as pool:
+            futures = {name: pool.submit(agent.run, state) for name, agent in agents.items()}
+            results = {name: future.result() for name, future in futures.items()}
+
+        for name in names:
+            result = results.get(name)
+            if result is None:
+                continue
+            record_event(state, result)
+            applied = result.status == Status.OK and apply_result(state, result)
+            if not applied and name in required:
+                raise _Stop(RunOutcome.FAILED, f"{FAILED_MSG} ({name.value}: "
+                                               f"{result.error or 'invalid output'})")
     # ------------------------------------------------------------------
     # One agent call
     # ------------------------------------------------------------------
@@ -147,6 +216,7 @@ class Supervisor:
         if agent is None:
             raise _Stop(RunOutcome.FAILED, f"{FAILED_MSG} (agent '{name.value}' is not available)")
 
+        self._notify(STEP_LABELS.get(name.value, name.value))
         result: AgentResult = agent.run(state)
         record_event(state, result)
         if result.status != Status.OK or not apply_result(state, result):

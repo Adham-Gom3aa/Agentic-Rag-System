@@ -7,5 +7,7 @@ data/index/*
 !data/index/.gitkeep
 eval/results/*
 !eval/results/.gitkeep
+!eval/results/live_results.json
+!eval/results/report_*.json
 data/sessions/
 data/settings.json
