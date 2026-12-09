@@ -11,6 +11,7 @@ Files written to INDEX_DIR:
 """
 
 import json
+import threading
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -25,6 +26,7 @@ VECTORS_FILE_NAME = "vectors.npy"
 CHUNKS_FILE_NAME = "chunks.json"
 META_FILE_NAME = "meta.json"
 EMBEDDING_BATCH_SIZE = 64
+_MODEL_LOCK = threading.Lock()
 
 
 class VectorStore:
@@ -43,9 +45,11 @@ class VectorStore:
     # ------------------------------------------------------------------
     def _load_model(self):
         if self._model is None:
-            from sentence_transformers import SentenceTransformer
+            with _MODEL_LOCK:
+                if self._model is None:
+                    from sentence_transformers import SentenceTransformer
 
-            self._model = SentenceTransformer(self.embedding_model_name)
+                    self._model = SentenceTransformer(self.embedding_model_name)
         return self._model
 
     def embed_texts(self, texts):

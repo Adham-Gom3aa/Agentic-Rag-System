@@ -26,6 +26,7 @@ os.environ["USE_TF"] = "0"
 os.environ["TRANSFORMERS_NO_TF"] = "1"
 
 import importlib
+import threading
 from typing import Optional
 
 from agents.supervisor import Supervisor
@@ -58,27 +59,32 @@ SCREENS = [
 ]
 
 
-def _load_knowledge_base(get_settings):
+def _load_knowledge_base(get_settings, errors: list):
     """M4's document manager (rag.knowledge_base), or None if it can't be loaded."""
     try:
         module = importlib.import_module("rag.knowledge_base")
         return module.KnowledgeBase(get_settings=get_settings)
-    except Exception:  # noqa: BLE001 - a broken/unfinished file must not stop the app
+    except Exception as exc:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        errors.append(f"Knowledge base: {type(exc).__name__}: {exc}")
         return None
 
 
-def _load_tools(knowledge_base=None, get_settings=None):
+def _load_tools(knowledge_base=None, get_settings=None, errors: list = None):
     """Real search tools from M4 if ready (rag.search.build_tools), else the fake search."""
+    errors = errors if errors is not None else []
     try:
         module = importlib.import_module("rag.search")
         if hasattr(module, "build_tools"):
             store = knowledge_base.store if knowledge_base else None
             return module.build_tools(store=store, get_settings=get_settings), True
-    except Exception:  # noqa: BLE001 - a broken/unfinished file must not stop the app
-        pass
+    except Exception as exc:  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        errors.append(f"Search tools: {type(exc).__name__}: {exc}")
     from core.fakes import fake_search_tools
     return fake_search_tools(), False
-
 
 def _load_agents(tools) -> tuple[dict, dict[AgentName, str]]:
     """Load the real class of every agent.
@@ -108,10 +114,13 @@ class AppBackend:
     The screens call only the functions of this class."""
 
     def __init__(self, supervisor: Optional[Supervisor] = None):
+        self.load_errors: list[str] = []
+        self._model_ready = threading.Event()
         self._settings = SettingsService(rebuild_index=self._rebuild_if_available)
-        self.knowledge_base = _load_knowledge_base(self.get_settings)
+        self.knowledge_base = _load_knowledge_base(self.get_settings, self.load_errors)
         self.kb_error: Optional[str] = None
-        tools, self.real_search = _load_tools(self.knowledge_base, self.get_settings)
+        tools, self.real_search = _load_tools(self.knowledge_base, self.get_settings,
+                                              self.load_errors)
         if supervisor is None:
             agents, self.agent_status = _load_agents(tools)
             supervisor = Supervisor(agents)
@@ -135,9 +144,13 @@ class AppBackend:
         self.memory.clear_history(session_id)
         self._last_response.pop(session_id, None)
 
-    def ask(self, session_id: str, question: str) -> ChatResponse:
+    def ask(self, session_id: str, question: str, on_progress=None) -> ChatResponse:
         history = self.memory.get_history(session_id)        # earlier turns only
-        response = self.supervisor.run(question, session_id, history, self.get_settings())
+        if on_progress:
+            response = self.supervisor.run(question, session_id, history,
+                                           self.get_settings(), on_progress=on_progress)
+        else:
+            response = self.supervisor.run(question, session_id, history, self.get_settings())
         self.memory.add_turn(session_id, question, response)
         self._last_response[session_id] = response
         return response
@@ -146,15 +159,40 @@ class AppBackend:
         """Latest answer of a session - used by the Sources and Agent Activity screens."""
         return self._last_response.get(session_id)
 
-    # ---- Knowledge base (M4) -----------------------------------------------
     def prepare(self) -> None:
-        """Build the index on first start. Called once by the app window, not by tests."""
+        """Load the saved index, then load the search model in the background."""
+        import time
         try:
             if self.knowledge_base:
+                t0 = time.perf_counter()
                 self.knowledge_base.ensure_index()
-                self.knowledge_base.store._load_model()
+                print(f"[startup] ensure_index: {time.perf_counter() - t0:.1f}s")
+                store = self.knowledge_base.store
+
+                def _warm_up():
+                    t1 = time.perf_counter()
+                    try:
+                        store._load_model()
+                        print(f"[startup] load_model (background): {time.perf_counter() - t1:.1f}s")
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"[startup] load_model failed: {type(exc).__name__}: {exc}")
+                    finally:
+                        self._model_ready.set()
+
+                threading.Thread(target=_warm_up, daemon=True).start()
+            else:
+                self._model_ready.set()
         except Exception as exc:  # noqa: BLE001 - show it on the Knowledge Base screen
+            import traceback
+            traceback.print_exc()
             self.kb_error = f"{type(exc).__name__}: {exc}"
+            self._model_ready.set()
+
+    def model_ready(self) -> bool:
+        return self._model_ready.is_set()
+
+    def wait_until_ready(self, timeout=None) -> bool:
+        return self._model_ready.wait(timeout)
 
     def _kb(self):
         if self.knowledge_base is None:
@@ -248,6 +286,13 @@ def main() -> None:
         badges.append(chip("search", "ok" if backend.real_search else "muted"))
         st.markdown(" ".join(badges), unsafe_allow_html=True)
         st.caption("Gold: live component · Grey: not loaded")
+        for err in backend.load_errors + ([backend.kb_error] if backend.kb_error else []):
+            st.error(err)
+
+    if not backend.model_ready():
+        with st.spinner("Loading the search model (about 20 seconds, first start only). "
+                        "The screens will appear when it is ready..."):
+            backend.wait_until_ready()
 
     tabs = st.tabs([title for title, _, _ in SCREENS])
     for tab, (title, module_name, owner) in zip(tabs, SCREENS):
